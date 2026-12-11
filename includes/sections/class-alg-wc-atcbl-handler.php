@@ -79,7 +79,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 		 * @since   2.0.0
 		 */
 		public function __construct() {
-			if ( $this->is_enabled() ) {
+			if ( 'yes' === get_option( 'alg_wc_add_to_cart_button_labels_enabled', 'yes' ) && $this->is_enabled() ) {
 				add_filter(
 					'woocommerce_product_single_add_to_cart_text',
 					array( $this, 'button_text_single' ),
