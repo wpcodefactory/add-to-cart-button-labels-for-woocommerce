@@ -2,7 +2,7 @@
 /**
  * Add to Cart Button Labels for WooCommerce - Main Class
  *
- * @version 2.3.0
+ * @version 2.3.2
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 	/**
 	 * Main Alg_WC_ATCBL class.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.2
 	 * @since   1.0.0
 	 */
 	final class Alg_WC_ATCBL {
@@ -45,12 +45,12 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Sections.
 		 *
-		 * @version 2.1.0
+		 * @version 2.3.2
 		 * @since   2.1.0
 		 *
-		 * @var array
+		 * @var false|array
 		 */
-		public $sections;
+		public $sections = false;
 
 		/**
 		 * The single instance of the class.
@@ -84,7 +84,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Alg_WC_ATCBL Constructor.
 		 *
-		 * @version 2.3.0
+		 * @version 2.3.2
 		 * @since   1.0.0
 		 *
 		 * @access public
@@ -108,8 +108,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 				require_once plugin_dir_path( __FILE__ ) . 'pro/class-alg-wc-atcbl-pro.php';
 			}
 
-			// Include required files.
-			add_action( 'init', array( $this, 'includes' ) );
+			// Init shortcodes and sections.
+			add_action( 'init', array( $this, 'init_shortcodes_and_sections' ) );
 
 			// Admin.
 			if ( is_admin() ) {
@@ -143,25 +143,16 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		}
 
 		/**
-		 * Include required core files used in admin and on the frontend.
+		 * Init shortcodes and sections.
 		 *
-		 * @version 2.2.0
+		 * @version 2.3.2
 		 * @since   1.0.0
 		 *
 		 * @todo (dev) `wpml-config.xml`.
 		 * @todo (dev) Store settings as serialized values ("Per Product Type & Condition", "Per Category").
 		 */
-		public function includes() {
-			if ( 'yes' === get_option( 'alg_wc_add_to_cart_button_labels_enabled', 'yes' ) ) {
-				$this->init_sections();
-			}
-		}
-
-		/**
-		 * Initialize sections once, including when settings are loaded before init.
-		 */
-		public function init_sections() {
-			if ( is_array( $this->sections ) ) {
+		public function init_shortcodes_and_sections() {
+			if ( false !== $this->sections ) {
 				return;
 			}
 
@@ -281,7 +272,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Add Add to Cart Button Labels settings tab to WooCommerce settings.
 		 *
-		 * @version 2.2.0
+		 * @version 2.3.2
 		 * @since   1.0.0
 		 *
 		 * @param array $settings WooCommerce settings tabs.
@@ -289,7 +280,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		 * @return array Modified WooCommerce settings tabs.
 		 */
 		public function add_woocommerce_settings_tab( $settings ) {
-			$settings[] = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-settings-atcbl.php';
+			$settings[] = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-atcbl-settings.php';
 			return $settings;
 		}
 

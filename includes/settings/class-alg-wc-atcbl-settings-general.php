@@ -2,7 +2,7 @@
 /**
  * Add to Cart Button Labels for WooCommerce - General Section Settings
  *
- * @version 2.3.0
+ * @version 2.3.2
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Settings_General' ) ) :
 	/**
 	 * Alg_WC_ATCBL_Settings_General class.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.2
 	 * @since   1.0.0
 	 */
 	class Alg_WC_ATCBL_Settings_General extends Alg_WC_ATCBL_Settings_Section {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Settings_General' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.3.0
+		 * @version 2.3.2
 		 * @since   1.0.0
 		 *
 		 * @todo (desc) `'<small>' . $section->desc . '</small>'`?
@@ -45,16 +45,9 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Settings_General' ) ) :
 		public function get_settings() {
 			$settings = array(
 				array(
-					'title' => __( 'Add to Cart Button Labels Options', 'add-to-cart-button-labels-for-woocommerce' ),
+					'title' => __( 'Add to Cart Button Labels', 'add-to-cart-button-labels-for-woocommerce' ),
 					'type'  => 'title',
 					'id'    => 'alg_wc_add_to_cart_button_labels_options',
-				),
-				array(
-					'title'   => __( 'Add to Cart Button Labels', 'add-to-cart-button-labels-for-woocommerce' ),
-					'desc'    => '<strong>' . __( 'Enable plugin', 'add-to-cart-button-labels-for-woocommerce' ) . '</strong>',
-					'id'      => 'alg_wc_add_to_cart_button_labels_enabled',
-					'default' => 'yes',
-					'type'    => 'checkbox',
 				),
 			);
 

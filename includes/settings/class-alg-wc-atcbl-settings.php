@@ -2,7 +2,7 @@
 /**
  * Add to Cart Button Labels for WooCommerce - Settings
  *
- * @version 2.3.0
+ * @version 2.3.2
  * @since   1.0.0
  *
  * @author WPFactory
@@ -12,20 +12,20 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists( 'Alg_WC_Settings_ATCBL' ) ) :
+if ( ! class_exists( 'Alg_WC_ATCBL_Settings' ) ) :
 
 	/**
-	 * Alg_WC_Settings_ATCBL class.
+	 * Alg_WC_ATCBL_Settings class.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.2
 	 * @since   1.0.0
 	 */
-	class Alg_WC_Settings_ATCBL extends WC_Settings_Page {
+	class Alg_WC_ATCBL_Settings extends WC_Settings_Page {
 
 		/**
 		 * Constructor.
 		 *
-		 * @version 2.3.0
+		 * @version 2.3.2
 		 * @since   1.0.0
 		 */
 		public function __construct() {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_Settings_ATCBL' ) ) :
 			add_filter( 'woocommerce_admin_settings_sanitize_option', array( $this, 'alg_wc_atcbl_sanitize' ), PHP_INT_MAX, 3 );
 
 			// Sections.
-			alg_wc_atcbl()->init_sections();
+			alg_wc_atcbl()->init_shortcodes_and_sections();
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-settings-section.php';
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-settings-general.php';
 			foreach ( alg_wc_atcbl()->sections as $section ) {
@@ -147,4 +147,4 @@ if ( ! class_exists( 'Alg_WC_Settings_ATCBL' ) ) :
 
 endif;
 
-return new Alg_WC_Settings_ATCBL();
+return new Alg_WC_ATCBL_Settings();

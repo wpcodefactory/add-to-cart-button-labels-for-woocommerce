@@ -2,9 +2,9 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, add to cart, woo commerce
 Requires at least: 4.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -49,9 +49,14 @@ Plugin is **WPML/Polylang compatible**, i.e., you can set different labels for d
 
 == Changelog ==
 
+= 2.3.2 - 11/12/2026 =
+* Fix - PHP warnings fixed (when plugin settings load before the label sections are initialized).
+* Dev - "General > Enable plugin" option removed.
+* Tested up to: 7.2.
+
 = 2.3.1 - 23/11/2026 =
-* WC tested up to: 11.3.
 * Dev - WPFactory Admin Menu - Library updated (to v1.1.4).
+* WC tested up to: 11.3.
 
 = 2.3.0 - 08/10/2026 =
 * Dev - Nonces added.
