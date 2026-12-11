@@ -153,19 +153,29 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		 */
 		public function includes() {
 			if ( 'yes' === get_option( 'alg_wc_add_to_cart_button_labels_enabled', 'yes' ) ) {
-
-				$this->shortcodes = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-shortcodes.php';
-
-				require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-handler.php';
-				$this->sections   = array();
-				$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-all-products.php';
-				$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-product-type.php';
-				$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-category.php';
-				$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-tag.php';
-				$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-product.php';
-				$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-user-role.php';
-				$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-user.php';
+				$this->init_sections();
 			}
+		}
+
+		/**
+		 * Initialize sections once, including when settings are loaded before init.
+		 */
+		public function init_sections() {
+			if ( is_array( $this->sections ) ) {
+				return;
+			}
+
+			$this->shortcodes = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-shortcodes.php';
+
+			require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-handler.php';
+			$this->sections   = array();
+			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-all-products.php';
+			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-product-type.php';
+			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-category.php';
+			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-tag.php';
+			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-product.php';
+			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-user-role.php';
+			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-user.php';
 		}
 
 		/**

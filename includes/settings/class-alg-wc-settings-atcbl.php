@@ -37,6 +37,7 @@ if ( ! class_exists( 'Alg_WC_Settings_ATCBL' ) ) :
 			add_filter( 'woocommerce_admin_settings_sanitize_option', array( $this, 'alg_wc_atcbl_sanitize' ), PHP_INT_MAX, 3 );
 
 			// Sections.
+			alg_wc_atcbl()->init_sections();
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-settings-section.php';
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-settings-general.php';
 			foreach ( alg_wc_atcbl()->sections as $section ) {

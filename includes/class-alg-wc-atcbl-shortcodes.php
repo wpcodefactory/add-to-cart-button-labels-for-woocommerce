@@ -63,8 +63,10 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 				'translate',
 			);
 
-			foreach ( $this->shortcodes as $shortcode ) {
-				add_shortcode( 'alg_wc_atcbl_' . $shortcode, array( $this, $shortcode ) );
+			if ( 'yes' === get_option( 'alg_wc_add_to_cart_button_labels_enabled', 'yes' ) ) {
+				foreach ( $this->shortcodes as $shortcode ) {
+					add_shortcode( 'alg_wc_atcbl_' . $shortcode, array( $this, $shortcode ) );
+				}
 			}
 		}
 
