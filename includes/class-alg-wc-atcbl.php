@@ -2,7 +2,7 @@
 /**
  * Add to Cart Button Labels for WooCommerce - Main Class
  *
- * @version 2.3.2
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,16 +17,13 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 	/**
 	 * Main Alg_WC_ATCBL class.
 	 *
-	 * @version 2.3.2
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 */
 	final class Alg_WC_ATCBL {
 
 		/**
 		 * Plugin version.
-		 *
-		 * @version 1.0.0
-		 * @since   1.0.0
 		 *
 		 * @var string
 		 */
@@ -35,28 +32,47 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Shortcodes.
 		 *
-		 * @version 2.1.0
-		 * @since   2.1.0
-		 *
 		 * @var Alg_WC_ATCBL_Shortcodes
 		 */
 		public $shortcodes;
 
 		/**
-		 * Sections.
-		 *
-		 * @version 2.3.2
-		 * @since   2.1.0
+		 * Label types, in the order they run (the last one that changes the text wins).
 		 *
 		 * @var false|array
 		 */
 		public $sections = false;
 
 		/**
-		 * The single instance of the class.
+		 * Admin screens.
 		 *
-		 * @version 2.3.0
-		 * @since   1.0.0
+		 * @var Alg_WC_ATCBL_Admin
+		 */
+		public $admin;
+
+		/**
+		 * The product being labelled right now (set by the label types while they run).
+		 *
+		 * @var null|WC_Product
+		 */
+		public $current_product = null;
+
+		/**
+		 * Preview: visitor to act as, array( 'id' => int, 'roles' => array ), or null for the real visitor.
+		 *
+		 * @var null|array
+		 */
+		public $preview_visitor = null;
+
+		/**
+		 * Preview: treat the product as in the cart (true/false), or null for the real cart.
+		 *
+		 * @var null|bool
+		 */
+		public $preview_in_cart = null;
+
+		/**
+		 * The single instance of the class.
 		 *
 		 * @var Alg_WC_ATCBL
 		 */
@@ -65,12 +81,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Main Alg_WC_ATCBL Instance.
 		 *
-		 * Ensures only one instance of Alg_WC_ATCBL is loaded or can be loaded.
-		 *
 		 * @version 2.3.0
 		 * @since   1.0.0
-		 *
-		 * @static
 		 *
 		 * @return Alg_WC_ATCBL
 		 */
@@ -84,10 +96,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Alg_WC_ATCBL Constructor.
 		 *
-		 * @version 2.3.2
+		 * @version 3.0.0
 		 * @since   1.0.0
-		 *
-		 * @access public
 		 */
 		public function __construct() {
 			// Check for active WooCommerce plugin.
@@ -95,10 +105,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 				return;
 			}
 
-			// Load libs.
-			if ( is_admin() ) {
-				require_once plugin_dir_path( ALG_WC_ADD_TO_CART_BUTTON_LABELS_FILE ) . 'vendor/autoload.php';
-			}
+			// Libraries (the AI library answers its public site check on any request).
+			require_once plugin_dir_path( ALG_WC_ADD_TO_CART_BUTTON_LABELS_FILE ) . 'vendor/autoload.php';
 
 			// Declare compatibility with custom order tables for WooCommerce.
 			add_action( 'before_woocommerce_init', array( $this, 'wc_declare_compatibility' ) );
@@ -108,8 +116,17 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 				require_once plugin_dir_path( __FILE__ ) . 'pro/class-alg-wc-atcbl-pro.php';
 			}
 
+			// Languages (WPML, Polylang) and AI.
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-i18n.php';
+			Alg_WC_ATCBL_I18n::init();
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-ai.php';
+			Alg_WC_ATCBL_AI::init();
+
 			// Init shortcodes and sections.
 			add_action( 'init', array( $this, 'init_shortcodes_and_sections' ) );
+
+			// Product fields (edit screen, quick edit, CSV).
+			require_once plugin_dir_path( __FILE__ ) . 'admin/class-alg-wc-atcbl-product-fields.php';
 
 			// Admin.
 			if ( is_admin() ) {
@@ -145,16 +162,15 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Init shortcodes and sections.
 		 *
-		 * @version 2.3.2
+		 * @version 3.0.0
 		 * @since   1.0.0
-		 *
-		 * @todo (dev) `wpml-config.xml`.
-		 * @todo (dev) Store settings as serialized values ("Per Product Type & Condition", "Per Category").
 		 */
 		public function init_shortcodes_and_sections() {
 			if ( false !== $this->sections ) {
 				return;
 			}
+
+			$this->maybe_migrate_plugin_off();
 
 			$this->shortcodes = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-atcbl-shortcodes.php';
 
@@ -167,12 +183,74 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-product.php';
 			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-user-role.php';
 			$this->sections[] = require_once plugin_dir_path( __FILE__ ) . 'sections/class-alg-wc-atcbl-per-user.php';
+
+			/**
+			 * Label types are loaded; Pro adds its rules here (they run after all of these, so they win).
+			 *
+			 * @since 3.0.0
+			 */
+			do_action( 'alg_wc_atcbl_sections_loaded', $this );
+		}
+
+		/**
+		 * One label type by id.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $id Section id.
+		 *
+		 * @return null|Alg_WC_ATCBL_Handler
+		 */
+		public function section( $id ) {
+			$this->init_shortcodes_and_sections();
+			foreach ( $this->sections as $section ) {
+				if ( $id === $section->id ) {
+					return $section;
+				}
+			}
+			return null;
+		}
+
+		/**
+		 * The visitor the labels are for: array( 'id' => int (0 for guests), 'roles' => array ).
+		 * Logged-in users without a role count as "guest" for roles, as in 2.x.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return array
+		 */
+		public function visitor() {
+			if ( null !== $this->preview_visitor ) {
+				return $this->preview_visitor;
+			}
+			$user = wp_get_current_user();
+			$id   = ( $user && $user->exists() ? (int) $user->ID : 0 );
+			return array(
+				'id'    => $id,
+				'roles' => ( $id && ! empty( $user->roles ) ? array_values( (array) $user->roles ) : array( 'guest' ) ),
+			);
+		}
+
+		/**
+		 * Translate a saved label into the visitor's language (Polylang strings; WPML translates the options itself).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $label Label.
+		 *
+		 * @return string
+		 */
+		public function translate_label( $label ) {
+			return Alg_WC_ATCBL_I18n::translate( $label );
 		}
 
 		/**
 		 * Admin.
 		 *
-		 * @version 2.2.4
+		 * @version 3.0.0
 		 * @since   1.2.0
 		 */
 		public function admin() {
@@ -185,11 +263,9 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 			// "Recommendations" page.
 			add_action( 'init', array( $this, 'add_cross_selling_library' ) );
 
-			// WC Settings tab as WPFactory submenu item.
-			add_action( 'init', array( $this, 'move_wc_settings_tab_to_wpfactory_menu' ) );
-
-			// Settings.
-			add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
+			// Screens.
+			require_once plugin_dir_path( __FILE__ ) . 'admin/class-alg-wc-atcbl-admin.php';
+			$this->admin = new Alg_WC_ATCBL_Admin();
 
 			// Version updated.
 			if ( get_option( 'alg_wc_add_to_cart_button_labels_version', '' ) !== $this->version ) {
@@ -200,7 +276,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		/**
 		 * Show action links on the plugin screen.
 		 *
-		 * @version 2.2.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 *
 		 * @param mixed $links Action links for the plugin.
@@ -210,13 +286,13 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		public function action_links( $links ) {
 			$custom_links = array();
 
-			$custom_links[] = '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_wc_add_to_cart_button_labels' ) . '">' .
-				__( 'Settings', 'add-to-cart-button-labels-for-woocommerce' ) .
+			$custom_links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=' . Alg_WC_ATCBL_Admin::PAGE ) ) . '">' .
+				esc_html__( 'Labels', 'add-to-cart-button-labels-for-woocommerce' ) .
 			'</a>';
 
 			if ( 'add-to-cart-button-labels-for-woocommerce.php' === basename( ALG_WC_ADD_TO_CART_BUTTON_LABELS_FILE ) ) {
-				$custom_links[] = '<a target="_blank" style="font-weight: bold; color: green;" href="https://wpfactory.com/item/add-to-cart-button-labels-woocommerce/">' .
-					__( 'Go Pro', 'add-to-cart-button-labels-for-woocommerce' ) .
+				$custom_links[] = '<a target="_blank" href="' . esc_url( Alg_WC_ATCBL_Admin::PRO_URL ) . '">' .
+					esc_html__( 'Get Pro', 'add-to-cart-button-labels-for-woocommerce' ) .
 				'</a>';
 			}
 
@@ -240,58 +316,48 @@ if ( ! class_exists( 'Alg_WC_ATCBL' ) ) :
 		}
 
 		/**
-		 * Move WC settings tab to WPFactory menu.
-		 *
-		 * @version 2.2.4
-		 * @since   2.2.0
-		 */
-		public function move_wc_settings_tab_to_wpfactory_menu() {
-			if ( ! class_exists( '\WPFactory\WPFactory_Admin_Menu\WPFactory_Admin_Menu' ) ) {
-				return;
-			}
-
-			$wpfactory_admin_menu = \WPFactory\WPFactory_Admin_Menu\WPFactory_Admin_Menu::get_instance();
-
-			if ( ! method_exists( $wpfactory_admin_menu, 'move_wc_settings_tab_to_wpfactory_menu' ) ) {
-				return;
-			}
-
-			$wpfactory_admin_menu->move_wc_settings_tab_to_wpfactory_menu(
-				array(
-					'wc_settings_tab_id' => 'alg_wc_add_to_cart_button_labels',
-					'menu_title'         => __( 'Add to Cart Button Labels', 'add-to-cart-button-labels-for-woocommerce' ),
-					'page_title'         => __( 'Change Add to Cart Button Text for WooCommerce', 'add-to-cart-button-labels-for-woocommerce' ),
-					'plugin_icon'        => array(
-						'get_url_method'    => 'wporg_plugins_api',
-						'wporg_plugin_slug' => 'add-to-cart-button-labels-for-woocommerce',
-					),
-				)
-			);
-		}
-
-		/**
-		 * Add Add to Cart Button Labels settings tab to WooCommerce settings.
-		 *
-		 * @version 2.3.2
-		 * @since   1.0.0
-		 *
-		 * @param array $settings WooCommerce settings tabs.
-		 *
-		 * @return array Modified WooCommerce settings tabs.
-		 */
-		public function add_woocommerce_settings_tab( $settings ) {
-			$settings[] = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-atcbl-settings.php';
-			return $settings;
-		}
-
-		/**
 		 * Version updated.
 		 *
-		 * @version 1.2.0
+		 * @version 3.0.0
 		 * @since   1.2.0
 		 */
 		public function version_updated() {
+			$this->maybe_migrate_plugin_off();
+			$from = (string) get_option( 'alg_wc_add_to_cart_button_labels_version', '' );
+			if ( '' !== $from ) {
+				update_option( 'alg_wc_atcbl_upgraded_from', $from, false );
+			}
 			update_option( 'alg_wc_add_to_cart_button_labels_version', $this->version );
+		}
+
+		/**
+		 * Stores that had switched the whole plugin off ("Enable plugin" = no, an option 2.3.2 dropped without a
+		 * migration) get every label type switched off again, once, with a notice that can turn them back on.
+		 * Runs before the label types load, on any request, so the shop is right before an admin visits.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 */
+		public function maybe_migrate_plugin_off() {
+			if ( 'no' !== get_option( 'alg_wc_add_to_cart_button_labels_enabled', 'yes' ) || false !== get_option( 'alg_wc_atcbl_plugin_off_migrated', false ) ) {
+				return;
+			}
+			$was_on = array();
+			foreach ( array( 'all_products', 'per_product_type', 'per_category', 'per_tag', 'per_product', 'per_user_role', 'per_user' ) as $id ) {
+				$key = 'alg_wc_add_to_cart_button_labels_' . $id . '_enabled';
+				if ( 'yes' === get_option( $key, 'no' ) ) {
+					$was_on[] = $id;
+					update_option( $key, 'no' );
+				}
+			}
+			update_option(
+				'alg_wc_atcbl_plugin_off_migrated',
+				array(
+					'sections' => $was_on,
+					'notice'   => ! empty( $was_on ),
+				),
+				false
+			);
 		}
 
 		/**

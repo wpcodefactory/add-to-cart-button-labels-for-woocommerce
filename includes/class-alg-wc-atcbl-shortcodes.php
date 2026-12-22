@@ -33,7 +33,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		public $shortcodes;
 
 		/**
-		 * Current user.
+		 * Current user (unused since 3.0.0, kept for code that sets it).
 		 *
 		 * @version 2.1.0
 		 * @since   2.1.0
@@ -57,6 +57,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 				'user_name',
 				'product_title',
 				'product_price',
+				'product_regular_price',
+				'product_saving',
 				'product_stock',
 				'product_meta',
 				'product_func',
@@ -81,7 +83,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 * @todo (feature) Add `use_parent_product` attribute?
 		 */
 		public function product_meta( $atts ) {
-			global $product;
+			$product = $this->product();
 			return (
 				$product && isset( $atts['key'] ) ?
 				wp_kses_post( get_post_meta( $product->get_id(), wc_clean( $atts['key'] ), true ) ) :
@@ -100,7 +102,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 * @return string Product function result or empty string.
 		 */
 		public function product_func( $atts ) {
-			global $product;
+			$product = $this->product();
 			return (
 				(
 					$product &&
@@ -116,7 +118,6 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 								'get_average_rating',
 								'get_backorders',
 								'get_catalog_visibility',
-								'get_clone_mode',
 								'get_cogs_effective_value',
 								'get_cogs_total_value',
 								'get_cogs_value',
@@ -126,7 +127,6 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 								'get_download_limit',
 								'get_downloadable',
 								'get_featured',
-								'get_file_download_path',
 								'get_formatted_name',
 								'get_global_unique_id',
 								'get_height',
@@ -138,17 +138,13 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 								'get_manage_stock',
 								'get_max_purchase_quantity',
 								'get_menu_order',
-								'get_meta_cache_key',
 								'get_min_purchase_quantity',
 								'get_name',
-								'get_object_read',
 								'get_parent_id',
 								'get_permalink',
-								'get_post_password',
 								'get_price',
 								'get_price_html',
 								'get_price_suffix',
-								'get_purchase_note',
 								'get_purchase_quantity_step',
 								'get_rating_count',
 								'get_regular_price',
@@ -178,9 +174,92 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 						true
 					)
 				) ?
-				wp_kses_post( $product->$func() ) :
+				$this->call_product_method( $product, $func ) :
 				''
 			);
+		}
+
+		/**
+		 * Call one allowed product method safely: methods that need arguments or return arrays give ''.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param WC_Product $product The product.
+		 * @param string     $func    Method name.
+		 *
+		 * @return string
+		 */
+		public function call_product_method( $product, $func ) {
+			try {
+				$method = new ReflectionMethod( $product, $func );
+				if ( $method->getNumberOfRequiredParameters() > 0 ) {
+					return '';
+				}
+				$value = $product->$func();
+			} catch ( \Throwable $e ) {
+				return '';
+			}
+			if ( is_bool( $value ) ) {
+				$value = ( $value ? 'yes' : 'no' );
+			}
+			return ( is_scalar( $value ) ? wp_kses_post( (string) $value ) : '' );
+		}
+
+		/**
+		 * The product being labelled: the one WooCommerce passed to the button filter, else the global product.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return null|WC_Product
+		 */
+		public function product() {
+			$current = alg_wc_atcbl()->current_product;
+			if ( $current instanceof WC_Product ) {
+				return $current;
+			}
+			return ( isset( $GLOBALS['product'] ) && $GLOBALS['product'] instanceof WC_Product ? $GLOBALS['product'] : null );
+		}
+
+		/**
+		 * Regular price.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string
+		 */
+		public function product_regular_price() {
+			$product = $this->product();
+			return ( $product && '' !== $product->get_regular_price() ? wp_strip_all_tags( wc_price( $product->get_regular_price() ) ) : '' );
+		}
+
+		/**
+		 * How much the customer saves on a product on sale: `[alg_wc_atcbl_product_saving]` (amount) or
+		 * `[alg_wc_atcbl_product_saving format="percent"]`. Empty when the product is not on sale.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $atts Shortcode attributes.
+		 *
+		 * @return string
+		 */
+		public function product_saving( $atts ) {
+			$product = $this->product();
+			if ( ! $product || ! $product->is_on_sale() || $product->is_type( array( 'variable', 'grouped' ) ) ) {
+				return '';
+			}
+			$regular = (float) $product->get_regular_price();
+			$sale    = (float) $product->get_sale_price();
+			if ( $regular <= 0 || $sale >= $regular ) {
+				return '';
+			}
+			if ( isset( $atts['format'] ) && 'percent' === $atts['format'] ) {
+				return round( ( $regular - $sale ) / $regular * 100 ) . '%';
+			}
+			return wp_strip_all_tags( wc_price( $regular - $sale ) );
 		}
 
 		/**
@@ -193,7 +272,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 * @todo (dev) `strip_tags( $product->get_price_html() )`?
 		 */
 		public function product_price() {
-			global $product;
+			$product = $this->product();
 			return ( $product ? strip_tags( wc_price( $product->get_price() ) ) : '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
 		}
 
@@ -204,7 +283,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 * @since   2.0.0
 		 */
 		public function product_stock() {
-			global $product;
+			$product = $this->product();
 			return ( $product ? wp_kses_post( $product->get_stock_quantity() ) : '' );
 		}
 
@@ -215,7 +294,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 * @since   2.0.0
 		 */
 		public function product_title() {
-			global $product;
+			$product = $this->product();
 			return ( $product ? wp_kses_post( $product->get_title() ) : '' );
 		}
 
@@ -227,15 +306,14 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 *
 		 * @todo (dev) Customizable "Guest".
 		 */
-		public function user_name() {
-			if ( ! isset( $this->current_user ) ) {
-				$this->current_user = wp_get_current_user();
+		public function user_name( $atts = array() ) {
+			$visitor = alg_wc_atcbl()->visitor();
+			$user    = ( $visitor['id'] ? get_userdata( $visitor['id'] ) : false );
+			if ( ! $user ) {
+				return ( isset( $atts['guest'] ) ? wp_kses_post( $atts['guest'] ) : esc_html__( 'Guest', 'add-to-cart-button-labels-for-woocommerce' ) );
 			}
-			return (
-				$this->current_user ?
-				wp_kses_post( $this->current_user->user_nicename ) :
-				esc_html__( 'Guest', 'add-to-cart-button-labels-for-woocommerce' )
-			);
+			$name = ( '' !== (string) $user->first_name ? $user->first_name : $user->display_name );
+			return wp_kses_post( $name );
 		}
 
 		/**

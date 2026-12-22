@@ -1,53 +1,116 @@
-=== Change Add to Cart Button Text for WooCommerce ===
+=== Add to Cart Button Text for WooCommerce: Labels by Role, Language & Product ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
-Tags: woocommerce, add to cart, woo commerce
-Requires at least: 4.4
+Tags: add to cart, button text, button label, woocommerce, wholesale
+Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Customize "Add to cart" button labels in WooCommerce. Beautifully.
+Change the words on the WooCommerce "Add to cart" button for any product, customer or language.
 
 == Description ==
 
-**Change Add to Cart Button Text for WooCommerce** plugin lets you change text for *Add to cart* button.
+**Add to Cart Button Text for WooCommerce** changes the words on the "Add to cart" button: one label for the whole shop, or different labels for some products, product types, categories, tags, customer roles, chosen customers and languages.
 
-### &#9989; Main Features ###
+### Free features ###
 
-**Add to cart** labels can be set:
+* **All products**: one label for every product page and one for shop and category pages.
+* **Product types and conditions**: labels for simple, variable, external, grouped, bookable, subscription, bundle and composite products, and for products that are on sale, free, without a price, out of stock, on backorder or already in the cart.
+* **Categories and tags**: a label for every product in the chosen categories or with the chosen tags.
+* **One product**: a label set on the product's edit screen, in Quick Edit on the Products list, or with the WooCommerce product CSV import and export.
+* **Roles and customers**: a label for wholesale customers or any other role, for chosen customers, and for visitors who are not logged in.
+* **Product details in the label**: insert the price, regular price, saving in percent, product name, stock left or the customer's first name, for example `Buy now for [alg_wc_atcbl_product_price]`.
+* **Preview**: pick a product and a visitor to see the label they get and which setting decided it.
+* **Languages**: translate every label on one screen with WPML or Polylang.
+* **AI on WPFactory AI credits**: suggest short labels from your product names, prices and stock, and fill empty translations. Nothing changes until you click Use or Save.
 
-* For **individual products** (i.e., on per product basis).
-* For **all products** at once.
-* By **product category** and/or by **product tag**.
-* By **view** (i.e., single product view and archives (e.g., category, shop) view).
-* By **product type** (simple, variable, external, grouped, other).
-* By **condition** (standard product, free product, product with empty price, product is already in cart, and more).
-* By **user role** and/or by individual **user**.
+### Pro features ###
 
-Additionally, you can use **shortcodes** in labels, for example, show current product price in button label:
+[Add to Cart Button Text for WooCommerce Pro](https://wpfactory.com/item/add-to-cart-button-labels-woocommerce/) adds **Rules**, which win over every other label:
 
-`Buy now for [alg_wc_atcbl_product_price]`
+* Labels that start and end on a date and time, or show on chosen days and hours.
+* Labels by the visitor's country.
+* Labels by cart total or number of items in the cart.
+* A button that opens a link, in the same or a new tab, or asks for a quote by email.
+* Button colour and an icon.
+* A/B test of two labels, with adds to cart counted in your store.
+* Export and import of all labels and rules, to copy them to another store.
 
-Plugin is **WPML/Polylang compatible**, i.e., you can set different labels for different languages on a multi-language sites.
+### External services ###
 
-### &#128472; Feedback ###
+This plugin can connect to **WPFactory AI** (https://wpfactory.com), a service run by WPFactory, to suggest button labels and translate labels. Nothing is sent until a site administrator connects the site on WPFactory > AI Credits and clicks an AI button.
 
-* We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
+* "Suggest labels" sends the store name, the site language, an optional tone, and for up to 12 products their name, type, price, sale state, stock state and category names.
+* "Fill empty fields with AI" sends the store name, the target language and the label texts that are not translated yet.
+* No customer or order data is sent.
+
+WPFactory AI terms: https://wpfactory.com/terms-and-conditions/ and privacy policy: https://wpfactory.com/privacy-policy/
+
+### More ###
+
+* Works with the High-Performance Order Storage (HPOS) of WooCommerce.
 * [Visit plugin site](https://wpfactory.com/item/add-to-cart-button-labels-woocommerce/).
 
-### &#8505; More ###
+== Frequently Asked Questions ==
 
-* The plugin is **"High-Performance Order Storage (HPOS)"** compatible.
+= Where are the settings? =
+
+In WordPress admin, open WPFactory > Add to Cart Labels. The old WooCommerce > Settings tab opens the new screen.
+
+= Two labels match the same product. Which one shows? =
+
+The one lower in the list on the Labels tab wins: All products, Product types, Categories, Tags, Products, Roles, Customers, then Pro rules. Use the Preview tab to see the label any product gets for any visitor.
+
+= Can I hide the button or the price? =
+
+No. This plugin changes the button's words (and, in Pro, where it goes and how it looks). It does not hide buttons or prices.
+
+= Does it work with page caching? =
+
+Labels by role, customer, cart or A/B test depend on the visitor. Pages served from a full page cache show the label of the visitor the page was cached for. Exclude logged-in visitors and the cart from the cache, as most caching plugins do by default.
+
+= Is AI required? =
+
+No. Every feature works without AI. AI buttons are only shown as "Turn on AI" until you connect your site.
 
 == Installation ==
 
 1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the "Plugins" menu in WordPress.
-3. Start by visiting plugin settings at "WPFactory > Add to Cart Button Labels".
+3. Open "WPFactory > Add to Cart Labels".
+
+== Screenshots ==
+
+1. Labels: one label for all products and the order in which labels win.
+2. Product types: labels for each kind of product and condition, such as out of stock or already in the cart.
+3. Roles: labels for wholesale customers and guests.
+4. Preview: the label a product gets for a visitor, and which setting set it.
+5. Languages: translate every label, by hand or with AI.
+6. Pro rules: labels by date, country and cart, with a link, colour or A/B test.
 
 == Changelog ==
+
+= 3.0.0 - 22/12/2026 =
+* New - One screen at WPFactory > Add to Cart Labels with a tab per label type. The old WooCommerce settings tab opens it.
+* New - Preview: pick a product and a visitor to see the label they get and which setting decided it.
+* New - Labels for out of stock and backorder products, and for bookable, subscription, bundle and composite products.
+* New - Product labels in Quick Edit and in the WooCommerce product CSV import and export. The product box is always shown.
+* New - Insert buttons for price, regular price, saving in percent, product name, stock left and customer first name.
+* New - Languages tab: translate every label with WPML or Polylang, by hand or with AI.
+* New - Suggest labels with AI (WPFactory AI credits). Nothing changes until you click Use.
+* New - Pro: Rules by date and time, days and hours, country, cart total and items, with a link, new tab or quote email, colour, icon and A/B test.
+* New - Pro: Export and import of all labels and rules.
+* Improved - Customers: search customers by name or email instead of loading every user.
+* Improved - Groups for categories, tags, roles and customers are added and removed in place.
+* Fix - A matched group with an empty label no longer shows an empty button.
+* Fix - The "Guest" choice in Customers now matches visitors who are not logged in.
+* Fix - Labels in related products, upsells and product grids follow each product, not the page's product.
+* Fix - Stores that had switched the plugin off before 2.3.2 keep their labels off, with a notice to turn them back on.
+* Fix - [alg_wc_atcbl_user_name] shows the first name, and "Guest" for visitors who are not logged in.
+* Fix - [alg_wc_atcbl_product_func] no longer accepts functions that could cause an error or show a product password.
+* Dev - Requires WordPress 6.0.
 
 = 2.3.2 - 11/12/2026 =
 * Fix - PHP warnings fixed (when plugin settings load before the label sections are initialized).
@@ -215,6 +278,9 @@ Plugin is **WPML/Polylang compatible**, i.e., you can set different labels for d
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+New screen at WPFactory > Add to Cart Labels with Preview, labels per language and out of stock labels. Your labels are kept.
 
 = 1.0.0 =
 This is the first release of the plugin.

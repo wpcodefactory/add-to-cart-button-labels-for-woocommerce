@@ -2,7 +2,10 @@
 /**
  * Add to Cart Button Labels for WooCommerce - Handler Class
  *
- * @version 2.3.0
+ * Base class of every label type. Each label type hooks the two WooCommerce button text filters at PHP_INT_MAX
+ * when it is on; the load order decides which type wins (the last one that changes the text).
+ *
+ * @version 3.0.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -17,16 +20,13 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 	/**
 	 * Alg_WC_ATCBL_Handler class.
 	 *
-	 * @version 2.3.0
+	 * @version 3.0.0
 	 * @since   2.0.0
 	 */
 	class Alg_WC_ATCBL_Handler {
 
 		/**
 		 * ID.
-		 *
-		 * @version 2.1.0
-		 * @since   2.1.0
 		 *
 		 * @var string
 		 */
@@ -35,18 +35,12 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 		/**
 		 * Description.
 		 *
-		 * @version 2.1.0
-		 * @since   2.1.0
-		 *
 		 * @var string
 		 */
 		public $desc;
 
 		/**
 		 * Title.
-		 *
-		 * @version 2.1.0
-		 * @since   2.1.0
 		 *
 		 * @var string
 		 */
@@ -55,9 +49,6 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 		/**
 		 * Options.
 		 *
-		 * @version 2.1.0
-		 * @since   2.1.0
-		 *
 		 * @var array
 		 */
 		public $options;
@@ -65,31 +56,27 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 		/**
 		 * Labels.
 		 *
-		 * @version 2.1.0
-		 * @since   2.1.0
-		 *
 		 * @var array
 		 */
 		public $labels;
 
 		/**
+		 * When an array, every label type that changes the text records itself here (used by Preview).
+		 *
+		 * @var null|array
+		 */
+		public static $trace = null;
+
+		/**
 		 * Constructor.
 		 *
-		 * @version 2.0.0
+		 * @version 3.0.0
 		 * @since   2.0.0
 		 */
 		public function __construct() {
 			if ( $this->is_enabled() ) {
-				add_filter(
-					'woocommerce_product_single_add_to_cart_text',
-					array( $this, 'button_text_single' ),
-					PHP_INT_MAX
-				);
-				add_filter(
-					'woocommerce_product_add_to_cart_text',
-					array( $this, 'button_text_archive' ),
-					PHP_INT_MAX
-				);
+				add_filter( 'woocommerce_product_single_add_to_cart_text', array( $this, 'button_text_single' ), PHP_INT_MAX, 2 );
+				add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'button_text_archive' ), PHP_INT_MAX, 2 );
 			}
 		}
 
@@ -106,35 +93,81 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 		/**
 		 * Button text single.
 		 *
-		 * @version 2.0.0
+		 * @version 3.0.0
 		 * @since   2.0.0
 		 *
-		 * @param string $text The current button text.
+		 * @param string          $text    The current button text.
+		 * @param null|WC_Product $product The product WooCommerce asks the text for.
 		 */
-		public function button_text_single( $text ) {
-			return do_shortcode(
-				$this->button_text(
-					$text,
-					'single'
-				)
-			);
+		public function button_text_single( $text, $product = null ) {
+			return $this->filter( $text, $product, 'single' );
 		}
 
 		/**
 		 * Button text archive.
 		 *
-		 * @version 2.0.0
+		 * @version 3.0.0
 		 * @since   2.0.0
 		 *
-		 * @param string $text The current button text.
+		 * @param string          $text    The current button text.
+		 * @param null|WC_Product $product The product WooCommerce asks the text for.
 		 */
-		public function button_text_archive( $text ) {
-			return do_shortcode(
-				$this->button_text(
-					$text,
-					( 'per_product_type' === $this->id ? 'archives' : 'archive' )
-				)
-			);
+		public function button_text_archive( $text, $product = null ) {
+			return $this->filter( $text, $product, ( 'per_product_type' === $this->id ? 'archives' : 'archive' ) );
+		}
+
+		/**
+		 * Run this label type for one button.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string          $text    The current button text.
+		 * @param null|WC_Product $product The product WooCommerce passed, if any.
+		 * @param string          $view    `single`, `archive` or `archives`.
+		 *
+		 * @return string
+		 */
+		public function filter( $text, $product, $view ) {
+			$product = self::resolve_product( $product );
+			$main    = alg_wc_atcbl();
+			$before  = $main->current_product;
+
+			$main->current_product = $product;
+			$label                 = (string) $this->button_text( $text, $view, $product );
+			if ( $label !== (string) $text ) {
+				$label = $main->translate_label( $label );
+				if ( null !== self::$trace ) {
+					self::$trace[] = array(
+						'id'    => $this->id,
+						'title' => $this->title,
+						'label' => $label,
+					);
+				}
+			}
+			if ( false !== strpos( $label, '[' ) ) {
+				$label = do_shortcode( $label );
+			}
+			$main->current_product = $before;
+
+			return $label;
+		}
+
+		/**
+		 * The product to label: the one WooCommerce passed, else the global product.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param mixed $product The product WooCommerce passed.
+		 *
+		 * @return null|WC_Product
+		 */
+		public static function resolve_product( $product ) {
+			if ( $product instanceof WC_Product ) {
+				return $product;
+			}
+			return ( isset( $GLOBALS['product'] ) && $GLOBALS['product'] instanceof WC_Product ? $GLOBALS['product'] : null );
 		}
 
 		/**
@@ -142,50 +175,50 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 		 *
 		 * This should be overridden in child classes.
 		 *
-		 * @version 2.0.0
+		 * @version 3.0.0
 		 * @since   2.0.0
 		 *
-		 * @param string $text              The current button text.
-		 * @param string $single_or_archive Whether the button is on a single product page or an archive page.
+		 * @param string          $text              The current button text.
+		 * @param string          $single_or_archive Whether the button is on a single product page or an archive page.
+		 * @param null|WC_Product $product           The product.
 		 *
 		 * @return string The modified button text.
 		 */
-		public function button_text( $text, $single_or_archive ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+		public function button_text( $text, $single_or_archive, $product = null ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Overridden in child classes.
 			return $text;
-		}
-
-		/**
-		 * Is WC version below 3.
-		 *
-		 * @version 2.0.0
-		 * @since   1.1.0
-		 */
-		public function is_wc_version_below_3() {
-			return version_compare( get_option( 'woocommerce_version', null ), '3.0.0', '<' );
 		}
 
 		/**
 		 * Get product or variation parent ID.
 		 *
-		 * @version 2.0.0
+		 * @version 3.0.0
 		 * @since   1.1.0
 		 *
 		 * @param WC_Product $product The product object.
 		 *
 		 * @return int
-		 *
-		 * @todo (dev) Just product ID (i.e., no parent for variation).
 		 */
 		public function get_product_or_variation_parent_id( $product ) {
-			return (
-				$this->is_wc_version_below_3() ?
-				$product->id :
-				(
-					$product->is_type( 'variation' ) ?
-					$product->get_parent_id() :
-					$product->get_id()
-				)
-			);
+			return ( $product->is_type( 'variation' ) ? $product->get_parent_id() : $product->get_id() );
+		}
+
+		/**
+		 * Term IDs of a product (the parent's for a variation).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param null|WC_Product $product  The product.
+		 * @param string          $taxonomy Taxonomy.
+		 *
+		 * @return array
+		 */
+		public function get_term_ids( $product, $taxonomy ) {
+			if ( ! $product ) {
+				return array();
+			}
+			$terms = get_the_terms( $this->get_product_or_variation_parent_id( $product ), $taxonomy );
+			return ( empty( $terms ) || is_wp_error( $terms ) ? array() : wp_list_pluck( $terms, 'term_id' ) );
 		}
 
 		/**
@@ -200,8 +233,34 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Handler' ) ) :
 		 * @return bool True if there is an intersection, false otherwise.
 		 */
 		public function do_array_intersect( $a1, $a2 ) {
-			$intersect = array_intersect( $a1, $a2 );
+			$intersect = array_intersect( (array) $a1, (array) $a2 );
 			return ( ! empty( $intersect ) );
+		}
+
+		/**
+		 * First matching group's label for this view; groups with an empty label for this view are skipped.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string   $text    The current button text.
+		 * @param int      $total   Number of groups.
+		 * @param callable $enabled fn( $i ): bool.
+		 * @param callable $matches fn( $i ): bool.
+		 * @param callable $label   fn( $i ): string.
+		 *
+		 * @return string
+		 */
+		public function first_group_label( $text, $total, $enabled, $matches, $label ) {
+			for ( $i = 1; $i <= (int) $total; $i++ ) {
+				if ( $enabled( $i ) && $matches( $i ) ) {
+					$value = (string) $label( $i );
+					if ( '' !== $value ) {
+						return $value;
+					}
+				}
+			}
+			return $text;
 		}
 	}
 

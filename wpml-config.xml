@@ -1,0 +1,30 @@
+<wpml-config>
+	<admin-texts>
+		<key name="alg_wc_add_to_cart_button_labels_all_products_single" />
+		<key name="alg_wc_add_to_cart_button_labels_all_products_archive" />
+		<key name="alg_wc_add_to_cart_p_prod_type_on_*" />
+		<key name="alg_wc_add_to_cart_per_category_text_*" />
+		<key name="alg_wc_atcbl_per_tag_group_label_single">
+			<key name="*" />
+		</key>
+		<key name="alg_wc_atcbl_per_tag_group_label_archive">
+			<key name="*" />
+		</key>
+		<key name="alg_wc_atcbl_per_user_role_group_label_single">
+			<key name="*" />
+		</key>
+		<key name="alg_wc_atcbl_per_user_role_group_label_archive">
+			<key name="*" />
+		</key>
+		<key name="alg_wc_atcbl_per_user_group_label_single">
+			<key name="*" />
+		</key>
+		<key name="alg_wc_atcbl_per_user_group_label_archive">
+			<key name="*" />
+		</key>
+	</admin-texts>
+	<custom-fields>
+		<custom-field action="translate">_alg_wc_add_to_cart_button_labels_single</custom-field>
+		<custom-field action="translate">_alg_wc_add_to_cart_button_labels_archive</custom-field>
+	</custom-fields>
+</wpml-config>

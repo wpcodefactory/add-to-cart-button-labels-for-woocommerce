@@ -1,8 +1,8 @@
 <?php
 /**
- * Add to Cart Button Labels for WooCommerce - Per User Role Class
+ * Add to Cart Button Labels for WooCommerce - Roles Class
  *
- * @version 2.3.0
+ * @version 3.0.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -17,193 +17,68 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Per_User_Role' ) ) :
 	/**
 	 * Alg_WC_ATCBL_Per_User_Role class.
 	 *
-	 * @version 2.3.0
+	 * @version 3.0.0
 	 * @since   2.0.0
 	 */
 	class Alg_WC_ATCBL_Per_User_Role extends Alg_WC_ATCBL_Handler {
 
 		/**
-		 * Current user roles.
-		 *
-		 * @version 2.1.0
-		 * @since   2.1.0
-		 *
-		 * @var array
-		 */
-		public $current_user_roles;
-
-		/**
 		 * Constructor.
 		 *
-		 * @version 2.0.0
+		 * @version 3.0.0
 		 * @since   2.0.0
 		 */
 		public function __construct() {
 			$this->id    = 'per_user_role';
-			$this->title = __( 'Per User Role', 'add-to-cart-button-labels-for-woocommerce' );
-			$this->desc  = __( 'This section lets you set "Add to cart" button text on per user role basis.', 'add-to-cart-button-labels-for-woocommerce' );
+			$this->title = __( 'Roles', 'add-to-cart-button-labels-for-woocommerce' );
+			$this->desc  = __( 'A label for visitors with the chosen roles, or for visitors who are not logged in.', 'add-to-cart-button-labels-for-woocommerce' );
 
 			parent::__construct();
 		}
 
 		/**
-		 * Button text.
+		 * Number of groups.
 		 *
-		 * @version 2.3.0
-		 * @since   2.0.0
+		 * @version 3.0.0
+		 * @since   3.0.0
 		 *
-		 * @param string $text              The current button text.
-		 * @param string $single_or_archive Whether the button is on a single product page or an archive page.
-		 *
-		 * @return string The modified button text.
+		 * @return int
 		 */
-		public function button_text( $text, $single_or_archive ) {
-			if ( ! isset( $this->current_user_roles ) ) {
-				$current_user             = wp_get_current_user();
-				$this->current_user_roles = (
-					$current_user && ! empty( $current_user->roles ) ?
-					(array) $current_user->roles :
-					array( 'guest' )
-				);
-			}
-
-			if ( ! isset( $this->options ) ) {
-				$this->options = array(
-					'enabled'    => get_option( 'alg_wc_atcbl_per_user_role_group_enabled', array() ),
-					'user_roles' => get_option( 'alg_wc_atcbl_per_user_role_group_roles', array() ),
-				);
-			}
-
-			if ( ! isset( $this->labels[ $single_or_archive ] ) ) {
-				$this->labels[ $single_or_archive ] = get_option( 'alg_wc_atcbl_per_user_role_group_label_' . $single_or_archive, array() );
-			}
-
-			$total = get_option( 'alg_wc_atcbl_per_user_role_total_number', 1 );
-			for ( $i = 1; $i <= $total; $i++ ) {
-				if (
-					(
-						! isset( $this->options['enabled'][ $i ] ) ||
-						'yes' === $this->options['enabled'][ $i ]
-					) &&
-					! empty( $this->options['user_roles'][ $i ] ) &&
-					$this->do_array_intersect( $this->current_user_roles, $this->options['user_roles'][ $i ] )
-				) {
-					return ( $this->labels[ $single_or_archive ][ $i ] ?? '' );
-				}
-			}
-
-			return $text;
+		public function total() {
+			return max( 1, (int) get_option( 'alg_wc_atcbl_per_user_role_total_number', 1 ) );
 		}
 
 		/**
-		 * Get settings.
+		 * Button text. A matching group with an empty label for this page is skipped (2.x blanked the button).
 		 *
-		 * @version 2.3.0
+		 * @version 3.0.0
 		 * @since   2.0.0
 		 *
-		 * @todo (feature) "Admin group title (optional)".
+		 * @param string          $text              The current button text.
+		 * @param string          $single_or_archive `single` or `archive`.
+		 * @param null|WC_Product $product           The product.
+		 *
+		 * @return string
 		 */
-		public function get_settings() {
-			global $wp_roles;
-			$user_roles = array_merge(
-				array( 'guest' => __( 'Guest', 'add-to-cart-button-labels-for-woocommerce' ) ),
-				wp_list_pluck( apply_filters( 'editable_roles', $wp_roles->roles ), 'name' ) // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		public function button_text( $text, $single_or_archive, $product = null ) {
+			$mine = array_map( 'strval', alg_wc_atcbl()->visitor()['roles'] );
+			$enabled = (array) get_option( 'alg_wc_atcbl_per_user_role_group_enabled', array() );
+			$ids     = (array) get_option( 'alg_wc_atcbl_per_user_role_group_roles', array() );
+			$labels  = (array) get_option( 'alg_wc_atcbl_per_user_role_group_label_' . $single_or_archive, array() );
+
+			return $this->first_group_label(
+				$text,
+				$this->total(),
+				function ( $i ) use ( $enabled ) {
+					return ( ! isset( $enabled[ $i ] ) || 'yes' === $enabled[ $i ] );
+				},
+				function ( $i ) use ( $ids, $mine ) {
+					return ( ! empty( $ids[ $i ] ) && $this->do_array_intersect( $mine, array_map( 'strval', (array) $ids[ $i ] ) ) );
+				},
+				function ( $i ) use ( $labels ) {
+					return ( $labels[ $i ] ?? '' );
+				}
 			);
-
-			$settings = array(
-				array(
-					'title' => __( 'Per User Role Options', 'add-to-cart-button-labels-for-woocommerce' ),
-					'type'  => 'title',
-					'desc'  => $this->desc,
-					'id'    => 'alg_wc_atcbl_per_user_role_options',
-				),
-				array(
-					'title'    => __( 'Per user role labels', 'add-to-cart-button-labels-for-woocommerce' ),
-					'desc'     => '<strong>' . __( 'Enable section', 'add-to-cart-button-labels-for-woocommerce' ) . '</strong>',
-					'desc_tip' => '',
-					'id'       => 'alg_wc_add_to_cart_button_labels_per_user_role_enabled',
-					'default'  => 'no',
-					'type'     => 'checkbox',
-				),
-				array(
-					'title'             => __( 'Total user role groups', 'add-to-cart-button-labels-for-woocommerce' ),
-					'desc_tip'          => __( 'Click "Save changes" after you update this number.', 'add-to-cart-button-labels-for-woocommerce' ),
-					'id'                => 'alg_wc_atcbl_per_user_role_total_number',
-					'default'           => 1,
-					'type'              => 'number',
-					'custom_attributes' => array(
-						'step' => '1',
-						'min'  => '1',
-					),
-				),
-				array(
-					'type' => 'sectionend',
-					'id'   => 'alg_wc_atcbl_per_user_role_options',
-				),
-			);
-
-			$total = get_option( 'alg_wc_atcbl_per_user_role_total_number', 1 );
-			for ( $i = 1; $i <= $total; $i++ ) {
-				$settings = array_merge(
-					$settings,
-					array(
-						array(
-							'title' => sprintf(
-								/* Translators: %d: Group ID. */
-								__( 'Group #%d', 'add-to-cart-button-labels-for-woocommerce' ),
-								$i
-							),
-							'type'  => 'title',
-							'id'    => 'alg_wc_atcbl_per_user_role_group_options_' . $i,
-						),
-						array(
-							'title'   => sprintf(
-								/* Translators: %s: Group title. */
-								__( 'Enable %s', 'add-to-cart-button-labels-for-woocommerce' ),
-								sprintf(
-									/* Translators: %d: Group ID. */
-									__( 'group #%d', 'add-to-cart-button-labels-for-woocommerce' ),
-									$i
-								)
-							),
-							'desc'    => __( 'Enable', 'add-to-cart-button-labels-for-woocommerce' ),
-							'id'      => "alg_wc_atcbl_per_user_role_group_enabled[{$i}]",
-							'default' => 'yes',
-							'type'    => 'checkbox',
-						),
-						array(
-							'title'   => __( 'User roles', 'add-to-cart-button-labels-for-woocommerce' ),
-							'id'      => "alg_wc_atcbl_per_user_role_group_roles[{$i}]",
-							'default' => array(),
-							'type'    => 'multiselect',
-							'class'   => 'chosen_select',
-							'options' => $user_roles,
-						),
-						array(
-							'title'                 => __( 'Single product page', 'add-to-cart-button-labels-for-woocommerce' ),
-							'id'                    => "alg_wc_atcbl_per_user_role_group_label_single[{$i}]",
-							'default'               => '',
-							'type'                  => 'text',
-							'css'                   => 'width:100%;',
-							'alg_wc_atcbl_sanitize' => 'textarea',
-						),
-						array(
-							'title'                 => __( 'Shop page', 'add-to-cart-button-labels-for-woocommerce' ),
-							'id'                    => "alg_wc_atcbl_per_user_role_group_label_archive[{$i}]",
-							'default'               => '',
-							'type'                  => 'text',
-							'css'                   => 'width:100%;',
-							'alg_wc_atcbl_sanitize' => 'textarea',
-						),
-						array(
-							'type' => 'sectionend',
-							'id'   => 'alg_wc_atcbl_per_user_role_group_options_' . $i,
-						),
-					)
-				);
-			}
-
-			return $settings;
 		}
 	}
 
