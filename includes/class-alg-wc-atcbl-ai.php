@@ -142,13 +142,13 @@ if ( ! class_exists( 'Alg_WC_ATCBL_AI' ) ) :
 		public static function button( $label, $credits ) {
 			if ( ! self::ready() ) {
 				$url = ( self::lib() && method_exists( self::lib(), 'admin_url' ) ? self::lib()->admin_url() : admin_url( 'admin.php?page=wpfactory-ai' ) );
-				echo '<a class="wpf-atc-btn secondary wpf-atc-ai" href="' . esc_url( $url ) . '">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
+				echo '<a class="button wpf-atc-ai" href="' . esc_url( $url ) . '">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
 					'<span class="wpf-atc-sub-inline">' . esc_html__( 'Turn on AI', 'add-to-cart-button-labels-for-woocommerce' ) . '</span></a>';
 				return;
 			}
 			/* translators: %s: number of credits. */
 			$cost = sprintf( _n( 'about %s credit', 'about %s credits', $credits, 'add-to-cart-button-labels-for-woocommerce' ), number_format_i18n( $credits ) );
-			echo '<button class="wpf-atc-btn secondary wpf-atc-ai" type="submit">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
+			echo '<button class="button wpf-atc-ai" type="submit">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
 				'<span class="wpf-atc-sub-inline">' . esc_html( $cost ) . '</span></button>';
 		}
 

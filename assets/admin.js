@@ -21,6 +21,14 @@
 		el.selectionStart = el.selectionEnd = s + pad.length + code.length;
 	});
 
+	// Phone: show the open tab when the tab row scrolls sideways.
+	$('.wpf-atc-header__tabs, .wpf-atc-header__subtabs').each(function () {
+		var $cur = $(this).find('a.current');
+		if ($cur.length && this.scrollWidth > this.clientWidth) {
+			this.scrollLeft = $cur.position().left + this.scrollLeft - 12;
+		}
+	});
+
 	// Confirm before removing.
 	$(document).on('click', '[data-confirm]', function (ev) {
 		if (!window.confirm($(this).data('confirm'))) { ev.preventDefault(); }

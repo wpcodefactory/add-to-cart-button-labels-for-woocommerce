@@ -108,27 +108,10 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 			}
 			alg_wc_atcbl()->init_shortcodes_and_sections();
 			$tab = $this->tab();
-			echo '<div class="wrap wpf-atc">';
-			echo '<header class="wpf-atc-top"><div class="wpf-atc-brand">';
-			echo '<img class="brand-mark" src="' . esc_url( alg_wc_atcbl()->plugin_url() . '/assets/icon.svg' ) . '" width="32" height="32" alt="">';
-			echo '<div><strong>' . esc_html__( 'Add to Cart Button Text', 'add-to-cart-button-labels-for-woocommerce' ) . '</strong><span>' .
-				esc_html( Alg_WC_ATCBL_Admin::is_free() ? __( 'for WooCommerce', 'add-to-cart-button-labels-for-woocommerce' ) : __( 'Pro', 'add-to-cart-button-labels-for-woocommerce' ) ) . '</span></div></div>';
-			echo '<div class="wpf-atc-top-right">' . Alg_WC_ATCBL_AI::pill(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pill().
-			if ( Alg_WC_ATCBL_Admin::is_free() ) {
-				echo '<a class="wpf-atc-btn secondary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_ATCBL_Admin::PRO_URL ) . '">' . esc_html__( 'Get Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</a>';
-			}
-			echo '</div></header>';
-			echo '<nav class="wpf-atc-tabs" aria-label="' . esc_attr__( 'Add to Cart Labels sections', 'add-to-cart-button-labels-for-woocommerce' ) . '">';
-			foreach ( $this->tabs() as $key => $label ) {
-				printf(
-					'<a href="%s" class="%s"%s>%s</a>',
-					esc_url( Alg_WC_ATCBL_Admin::url( array( 'tab' => $key ) ) ),
-					esc_attr( $key === $tab ? 'on' : '' ),
-					( $key === $tab ? ' aria-current="page"' : '' ),
-					esc_html( $label )
-				);
-			}
-			echo '</nav><hr class="wp-header-end">';
+			$this->header( $tab );
+			$free = Alg_WC_ATCBL_Admin::is_free();
+			echo '<div class="wrap wpf-atc' . ( $free ? ' has-pro-box' : '' ) . '"><hr class="wp-header-end">';
+			echo '<div class="wpf-atc-layout"><div class="wpf-atc-main">';
 			$flash = Alg_WC_ATCBL_Admin::take_flash();
 			if ( $flash ) {
 				$this->banner( $flash['type'], esc_html( $flash['text'] ) );
@@ -146,6 +129,134 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 				$this->$method();
 			}
 			echo '</main></div>';
+			if ( $free ) {
+				$this->pro_box();
+			}
+			echo '</div></div>';
+		}
+
+		/**
+		 * Tab groups for the header: group => [ label, tabs ]. Tabs added by the alg_wc_atcbl_tabs filter get a group of their own.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return array
+		 */
+		public function tab_groups() {
+			$tabs   = $this->tabs();
+			$groups = array(
+				'labels'    => array( __( 'Labels', 'add-to-cart-button-labels-for-woocommerce' ), array( 'labels' ) ),
+				'product'   => array( __( 'By product', 'add-to-cart-button-labels-for-woocommerce' ), array( 'types', 'categories', 'tags', 'products' ) ),
+				'customer'  => array( __( 'By customer', 'add-to-cart-button-labels-for-woocommerce' ), array( 'roles', 'customers' ) ),
+				'rules'     => array( __( 'Rules', 'add-to-cart-button-labels-for-woocommerce' ), array( 'rules' ) ),
+				'preview'   => array( __( 'Preview', 'add-to-cart-button-labels-for-woocommerce' ), array( 'preview' ) ),
+				'languages' => array( __( 'Languages', 'add-to-cart-button-labels-for-woocommerce' ), array( 'languages' ) ),
+				'tools'     => array( __( 'Tools', 'add-to-cart-button-labels-for-woocommerce' ), array( 'tools' ) ),
+			);
+			$known = array();
+			foreach ( $groups as $g => $group ) {
+				$groups[ $g ][1] = array_values( array_intersect( $group[1], array_keys( $tabs ) ) );
+				$known           = array_merge( $known, $group[1] );
+				if ( empty( $groups[ $g ][1] ) ) {
+					unset( $groups[ $g ] );
+				}
+			}
+			foreach ( array_diff( array_keys( $tabs ), $known ) as $key ) {
+				$groups[ $key ] = array( $tabs[ $key ], array( $key ) );
+			}
+			return $groups;
+		}
+
+		/**
+		 * White header bar: logo, name, version, links, and the tabs.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $tab Current tab.
+		 */
+		public function header( $tab ) {
+			$free   = Alg_WC_ATCBL_Admin::is_free();
+			$tabs   = $this->tabs();
+			$groups = $this->tab_groups();
+			$open   = '';
+			foreach ( $groups as $g => $group ) {
+				if ( in_array( $tab, $group[1], true ) ) {
+					$open = $g;
+				}
+			}
+			$pro = ' <span class="wpf-atc-badge">' . esc_html__( 'Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</span>';
+			echo '<div class="wpf-atc-header wpfam-woocommerce-layout__header"><div class="wpf-atc-header__bar">';
+			echo '<div class="wpf-atc-header__brand"><img src="' . esc_url( alg_wc_atcbl()->plugin_url() . '/assets/icon.svg' ) . '" width="40" height="40" alt="">';
+			echo '<div><strong>' . esc_html( $free ? __( 'Add to Cart Button Text', 'add-to-cart-button-labels-for-woocommerce' ) : __( 'Add to Cart Button Text Pro', 'add-to-cart-button-labels-for-woocommerce' ) ) . '</strong>';
+			/* translators: %s: plugin version. */
+			echo '<span>' . esc_html( sprintf( __( 'Version %s', 'add-to-cart-button-labels-for-woocommerce' ), ALG_WC_ADD_TO_CART_BUTTON_LABELS_VERSION ) ) . '</span></div></div>';
+			echo '<div class="wpf-atc-header__links">' . Alg_WC_ATCBL_AI::pill(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pill().
+			echo '<a href="https://wpfactory.com/docs/add-to-cart-button-text-changer/" target="_blank" rel="noopener">' . esc_html__( 'Documentation', 'add-to-cart-button-labels-for-woocommerce' ) . '</a>';
+			echo '<a href="https://wpfactory.com/contact-us/" target="_blank" rel="noopener">' . esc_html__( 'Support', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></div></div>';
+			echo '<nav class="wpf-atc-header__tabs" aria-label="' . esc_attr__( 'Add to Cart Labels sections', 'add-to-cart-button-labels-for-woocommerce' ) . '">';
+			foreach ( $groups as $g => $group ) {
+				printf(
+					'<a href="%s" class="%s"%s>%s%s</a>',
+					esc_url( Alg_WC_ATCBL_Admin::url( array( 'tab' => $group[1][0] ) ) ),
+					esc_attr( $g === $open ? 'current' : '' ),
+					( $g === $open && 1 === count( $group[1] ) ? ' aria-current="page"' : '' ),
+					esc_html( $group[0] ),
+					( $free && 'rules' === $g ? $pro : '' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+				);
+			}
+			echo '</nav>';
+			if ( $open && count( $groups[ $open ][1] ) > 1 ) {
+				echo '<nav class="wpf-atc-header__subtabs" aria-label="' . esc_attr( $groups[ $open ][0] ) . '">';
+				foreach ( $groups[ $open ][1] as $key ) {
+					printf(
+						'<a href="%s" class="%s"%s>%s</a>',
+						esc_url( Alg_WC_ATCBL_Admin::url( array( 'tab' => $key ) ) ),
+						esc_attr( $key === $tab ? 'current' : '' ),
+						( $key === $tab ? ' aria-current="page"' : '' ),
+						esc_html( $tabs[ $key ] )
+					);
+				}
+				echo '</nav>';
+			}
+			echo '</div>';
+		}
+
+		/**
+		 * "Do more with Pro" box (free only).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 */
+		public function pro_box() {
+			echo '<aside class="wpf-atc-pro-box"><h2>' . esc_html__( 'Do more with Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</h2><ul>';
+			foreach ( array(
+				__( 'Labels that start and end on a date, or show on chosen days and hours', 'add-to-cart-button-labels-for-woocommerce' ),
+				__( 'Labels by the visitor\'s country', 'add-to-cart-button-labels-for-woocommerce' ),
+				__( 'Labels by cart total or number of items', 'add-to-cart-button-labels-for-woocommerce' ),
+				__( 'A button that opens a link or asks for a quote', 'add-to-cart-button-labels-for-woocommerce' ),
+				__( 'Button colour, an icon and an A/B test of two labels', 'add-to-cart-button-labels-for-woocommerce' ),
+				__( 'Export and import of all labels and rules', 'add-to-cart-button-labels-for-woocommerce' ),
+			) as $item ) {
+				echo '<li>' . esc_html( $item ) . '</li>';
+			}
+			echo '</ul><a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_ATCBL_Admin::PRO_URL ) . '">' . esc_html__( 'Get Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></aside>';
+		}
+
+		/**
+		 * Title row of a section that is all Pro (free): Pro badge and "Unlock with Pro".
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $title Section title.
+		 * @param string $lead  Text under the title.
+		 * @return string
+		 */
+		public static function pro_head( $title, $lead = '' ) {
+			return '<div class="wpf-atc-card-head"><div><h2>' . esc_html( $title ) . ' <a class="wpf-atc-badge" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_ATCBL_Admin::PRO_URL ) . '">' . esc_html__( 'Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></h2>' .
+				( $lead ? '<p>' . esc_html( $lead ) . '</p>' : '' ) . '</div><a class="button" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_ATCBL_Admin::PRO_URL ) . '">' . esc_html__( 'Unlock with Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></div>';
 		}
 
 		/**
@@ -290,7 +401,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 		 * @param string $extra Extra HTML (escaped by the caller).
 		 */
 		public function save_bar( $extra = '' ) {
-			echo '<div class="wpf-atc-actions"><button type="submit" class="wpf-atc-btn primary">' . esc_html__( 'Save labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</button>' . $extra . '</div></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the caller.
+			echo '<div class="wpf-atc-actions"><button type="submit" class="button button-primary">' . esc_html__( 'Save labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</button>' . $extra . '</div></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the caller.
 		}
 
 		/*
@@ -310,8 +421,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="wpf-atc-inline">';
 				wp_nonce_field( 'alg_wc_atcbl_plugin_off' );
 				echo '<input type="hidden" name="action" value="alg_wc_atcbl_plugin_off">';
-				echo '<button class="wpf-atc-btn primary" name="restore" value="1">' . esc_html__( 'Turn my labels back on', 'add-to-cart-button-labels-for-woocommerce' ) . '</button>';
-				echo '<button class="wpf-atc-btn secondary" name="keep" value="1">' . esc_html__( 'Keep them off', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></form></div>';
+				echo '<button class="button button-primary" name="restore" value="1">' . esc_html__( 'Turn my labels back on', 'add-to-cart-button-labels-for-woocommerce' ) . '</button>';
+				echo '<button class="button" name="keep" value="1">' . esc_html__( 'Keep them off', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></form></div>';
 			}
 
 			$this->head(
@@ -333,7 +444,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 
 			// Order.
 			echo '<section class="wpf-atc-card"><div class="wpf-atc-card-head"><div><h2>' . esc_html__( 'Which label wins', 'add-to-cart-button-labels-for-woocommerce' ) . '</h2><p>' . esc_html__( 'When a product matches more than one label, the one lower in this list is shown. Use Preview to see the label any product gets.', 'add-to-cart-button-labels-for-woocommerce' ) . '</p></div>';
-			echo '<a class="wpf-atc-btn secondary" href="' . esc_url( Alg_WC_ATCBL_Admin::url( array( 'tab' => 'preview' ) ) ) . '">' . esc_html__( 'Open Preview', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></div>';
+			echo '<a class="button" href="' . esc_url( Alg_WC_ATCBL_Admin::url( array( 'tab' => 'preview' ) ) ) . '">' . esc_html__( 'Open Preview', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></div>';
 			echo '<ol class="wpf-atc-order">';
 			$tabs = array(
 				'all_products'     => 'labels',
@@ -359,7 +470,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 				/* translators: %d: number of rules. */
 				echo '<span class="wpf-atc-state ' . ( $n ? 'on' : 'off' ) . '">' . esc_html( sprintf( _n( '%d rule', '%d rules', $n, 'add-to-cart-button-labels-for-woocommerce' ), $n ) ) . '</span></li>';
 			} else {
-				echo '<span class="wpf-atc-state pro">' . esc_html__( 'Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</span></li>';
+				echo '<a class="wpf-atc-badge" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_ATCBL_Admin::PRO_URL ) . '">' . esc_html__( 'Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></li>';
 			}
 			echo '</ol></section>';
 		}
@@ -408,7 +519,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 					echo '</div><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 					wp_nonce_field( 'alg_wc_atcbl_ai_use' );
 					echo '<input type="hidden" name="action" value="alg_wc_atcbl_ai_use"><input type="hidden" name="i" value="' . esc_attr( $i ) . '"><input type="hidden" name="back" value="' . esc_attr( $back ) . '">';
-					echo '<button class="wpf-atc-btn secondary small">' . esc_html__( 'Use', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></form></li>';
+					echo '<button class="button button-small">' . esc_html__( 'Use', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></form></li>';
 				}
 				echo '</ul></div>';
 			}
@@ -589,10 +700,10 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 				}
 				$this->label_pair( 'g[' . $i . '][single]', $g['single'], 'g[' . $i . '][archive]', $g['archive'] );
 				echo '<p class="wpf-atc-mute">' . esc_html__( 'Leave a label empty to let the next group or label type decide.', 'add-to-cart-button-labels-for-woocommerce' ) . '</p>';
-				echo '<div class="wpf-atc-row-actions"><button type="submit" class="wpf-atc-btn link danger" name="remove_group" value="' . esc_attr( $i ) . '" data-confirm="' . esc_attr__( 'Remove this group and its labels?', 'add-to-cart-button-labels-for-woocommerce' ) . '">' . esc_html__( 'Remove group', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></div>';
+				echo '<div class="wpf-atc-row-actions"><button type="submit" class="button-link wpf-atc-danger" name="remove_group" value="' . esc_attr( $i ) . '" data-confirm="' . esc_attr__( 'Remove this group and its labels?', 'add-to-cart-button-labels-for-woocommerce' ) . '">' . esc_html__( 'Remove group', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></div>';
 				echo '</div></details></section>';
 			}
-			$this->save_bar( '<button type="submit" class="wpf-atc-btn secondary" name="add_group" value="1">' . esc_html__( 'Add group', 'add-to-cart-button-labels-for-woocommerce' ) . '</button>' );
+			$this->save_bar( '<button type="submit" class="button" name="add_group" value="1">' . esc_html__( 'Add group', 'add-to-cart-button-labels-for-woocommerce' ) . '</button>' );
 		}
 
 		/**
@@ -721,7 +832,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 					_n( '%d product has its own label', '%d products have their own label', (int) $q->found_posts, 'add-to-cart-button-labels-for-woocommerce' ),
 					(int) $q->found_posts
 				)
-			) . '</h2></div><a class="wpf-atc-btn secondary" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Go to Products', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></div>';
+			) . '</h2></div><a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Go to Products', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></div>';
 			if ( ! $q->have_posts() ) {
 				echo '<div class="wpf-atc-empty"><p>' . esc_html__( 'No product has its own label yet. Open a product and fill in the "Add to cart button" box.', 'add-to-cart-button-labels-for-woocommerce' ) . '</p></div>';
 			} else {
@@ -763,7 +874,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 			foreach ( $attrs as $k => $v ) {
 				$dis .= ' ' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
 			}
-			echo '<section class="wpf-atc-card wpf-atc-locked"><div class="wpf-atc-card-head"><div><h2>' . esc_html__( 'Example rule: Black Friday', 'add-to-cart-button-labels-for-woocommerce' ) . '</h2><p class="wpf-atc-pro-note">' . esc_html__( 'You will need Pro to add rules.', 'add-to-cart-button-labels-for-woocommerce' ) . ' <a target="_blank" rel="noopener" href="' . esc_url( Alg_WC_ATCBL_Admin::PRO_URL ) . '">' . esc_html__( 'Get Pro', 'add-to-cart-button-labels-for-woocommerce' ) . '</a></p></div></div><div class="wpf-atc-card-body">';
+			echo '<section class="wpf-atc-card wpf-atc-locked">' . self::pro_head( __( 'Example rule: Black Friday', 'add-to-cart-button-labels-for-woocommerce' ), __( 'Rules come with Pro.', 'add-to-cart-button-labels-for-woocommerce' ) ) . '<div class="wpf-atc-card-body">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pro_head().
 			$rows = array(
 				__( 'Label', 'add-to-cart-button-labels-for-woocommerce' )            => __( 'Grab the deal: [alg_wc_atcbl_product_saving format="percent"] off', 'add-to-cart-button-labels-for-woocommerce' ),
 				__( 'From', 'add-to-cart-button-labels-for-woocommerce' )             => '2027-11-26 00:00',
@@ -837,7 +948,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 			}
 			echo '</select></label>';
 			echo '<label class="wpf-atc-check"><input type="checkbox" name="in_cart" value="1"' . checked( $in_cart, true, false ) . '> ' . esc_html__( 'The product is already in the cart', 'add-to-cart-button-labels-for-woocommerce' ) . '</label>';
-			echo '<div class="wpf-atc-actions"><button class="wpf-atc-btn primary">' . esc_html__( 'Show label', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></div></form>';
+			echo '<div class="wpf-atc-actions"><button class="button button-primary">' . esc_html__( 'Show label', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></div></form>';
 
 			if ( ! $product ) {
 				return;
@@ -945,7 +1056,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 				echo '</td></tr>';
 			}
 			echo '</tbody></table></div>';
-			echo '<div class="wpf-atc-actions"><button class="wpf-atc-btn primary">' . esc_html__( 'Save translations', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></div></form></section>';
+			echo '<div class="wpf-atc-actions"><button class="button button-primary">' . esc_html__( 'Save translations', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></div></form></section>';
 		}
 
 		/*
@@ -968,8 +1079,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 			if ( has_action( 'alg_wc_atcbl_tools' ) ) {
 				do_action( 'alg_wc_atcbl_tools', $this );
 			} else {
-				echo '<section class="wpf-atc-card wpf-atc-locked"><div class="wpf-atc-card-head"><div><h2>' . esc_html__( 'Export and import labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</h2><p>' . esc_html__( 'Save all labels and rules to a file, and load them in another store.', 'add-to-cart-button-labels-for-woocommerce' ) . '</p><p class="wpf-atc-pro-note">' . esc_html__( 'You will need Pro to export and import labels.', 'add-to-cart-button-labels-for-woocommerce' ) . '</p></div>';
-				echo '<button class="wpf-atc-btn secondary" type="button" disabled>' . esc_html__( 'Export', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></div></section>';
+				echo '<section class="wpf-atc-card wpf-atc-locked">' . self::pro_head( __( 'Export and import labels', 'add-to-cart-button-labels-for-woocommerce' ), __( 'Save all labels and rules to a file, and load them in another store.', 'add-to-cart-button-labels-for-woocommerce' ) ) . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pro_head().
 			}
 			echo '<section class="wpf-atc-card"><div class="wpf-atc-card-head"><div><h2>' . esc_html__( 'Reset labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</h2><p>' . esc_html__( 'Delete every label of one type. WooCommerce\'s own words show again. Product labels are kept.', 'add-to-cart-button-labels-for-woocommerce' ) . '</p></div></div>';
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="wpf-atc-card-body wpf-atc-inline">';
@@ -981,7 +1091,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 				}
 			}
 			echo '</select></label><label class="wpf-atc-check"><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Yes, delete these labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</label>';
-			echo '<button class="wpf-atc-btn danger">' . esc_html__( 'Delete labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></form></section>';
+			echo '<button class="button wpf-atc-danger">' . esc_html__( 'Delete labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</button></form></section>';
 		}
 	}
 
