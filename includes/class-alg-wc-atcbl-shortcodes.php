@@ -103,6 +103,9 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 */
 		public function product_func( $atts ) {
 			$product = $this->product();
+			if ( ! isset( $atts['name'] ) && isset( $atts['function'] ) ) {
+				$atts['name'] = $atts['function']; // The "Product name" and "Stock left" insert buttons write function="...".
+			}
 			return (
 				(
 					$product &&
@@ -273,7 +276,7 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Shortcodes' ) ) :
 		 */
 		public function product_price() {
 			$product = $this->product();
-			return ( $product ? strip_tags( wc_price( $product->get_price() ) ) : '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+			return ( $product && '' !== (string) $product->get_price() ? strip_tags( wc_price( $product->get_price() ) ) : '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
 		}
 
 		/**

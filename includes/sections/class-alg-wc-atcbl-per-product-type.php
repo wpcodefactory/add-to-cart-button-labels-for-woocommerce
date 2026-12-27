@@ -95,7 +95,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Per_Product_Type' ) ) :
 
 			// Zero price.
 			$label = $this->get_custom_label_value( $single_or_archives, $product_type, '_zero_price' );
-			if ( '' !== (string) $label && '0' === $product->get_price() ) {
+			$price = (string) $product->get_price();
+			if ( '' !== (string) $label && '' !== $price && is_numeric( $price ) && 0.0 === (float) $price ) { // "0", "0.00" and "0.0" are all free.
 				return $label;
 			}
 

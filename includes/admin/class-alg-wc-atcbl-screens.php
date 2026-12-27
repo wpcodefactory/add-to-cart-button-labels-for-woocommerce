@@ -301,6 +301,8 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Screens' ) ) :
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="wpf-atc-form">';
 			echo '<input type="hidden" name="action" value="alg_wc_atcbl_save"><input type="hidden" name="tab" value="' . esc_attr( $tab ) . '">';
 			wp_nonce_field( 'alg_wc_atcbl_save' );
+			// Enter in a field saves: the first submit button of a form is the one Enter uses, so it must not be "Remove group".
+			echo '<button type="submit" class="wpf-atc-enter" tabindex="-1" aria-hidden="true">' . esc_html__( 'Save labels', 'add-to-cart-button-labels-for-woocommerce' ) . '</button>';
 		}
 
 		/**

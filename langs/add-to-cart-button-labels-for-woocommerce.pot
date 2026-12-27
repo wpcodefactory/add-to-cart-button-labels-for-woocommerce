@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T14:41:22+00:00\n"
+"POT-Creation-Date: 2026-12-27T18:42:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: add-to-cart-button-labels-for-woocommerce\n"
@@ -61,8 +61,8 @@ msgstr ""
 #: includes/admin/class-alg-wc-atcbl-admin.php:282
 #: includes/admin/class-alg-wc-atcbl-screens.php:107
 #: includes/class-alg-wc-atcbl-ai.php:383
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:364
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:400
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:380
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:416
 msgid "You cannot change button labels."
 msgstr ""
 
@@ -82,15 +82,19 @@ msgstr ""
 msgid "Tick \"Yes, delete these labels\" to reset."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-admin.php:624
+#: includes/admin/class-alg-wc-atcbl-admin.php:614
+msgid "Choose the labels to delete."
+msgstr ""
+
+#: includes/admin/class-alg-wc-atcbl-admin.php:625
 msgid "Those labels were deleted. WooCommerce's own words show again."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-admin.php:650
+#: includes/admin/class-alg-wc-atcbl-admin.php:657
 msgid "Translations saved."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-admin.php:667
+#: includes/admin/class-alg-wc-atcbl-admin.php:674
 msgid "Your labels are on again."
 msgstr ""
 
@@ -110,22 +114,22 @@ msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-product-fields.php:111
 #: includes/admin/class-alg-wc-atcbl-product-fields.php:159
-#: includes/admin/class-alg-wc-atcbl-screens.php:366
-#: includes/admin/class-alg-wc-atcbl-screens.php:555
-#: includes/admin/class-alg-wc-atcbl-screens.php:564
-#: includes/admin/class-alg-wc-atcbl-screens.php:567
-#: includes/admin/class-alg-wc-atcbl-screens.php:839
-#: includes/admin/class-alg-wc-atcbl-screens.php:959
+#: includes/admin/class-alg-wc-atcbl-screens.php:368
+#: includes/admin/class-alg-wc-atcbl-screens.php:557
+#: includes/admin/class-alg-wc-atcbl-screens.php:566
+#: includes/admin/class-alg-wc-atcbl-screens.php:569
+#: includes/admin/class-alg-wc-atcbl-screens.php:841
+#: includes/admin/class-alg-wc-atcbl-screens.php:961
 msgid "Product page"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-product-fields.php:112
-#: includes/admin/class-alg-wc-atcbl-screens.php:368
-#: includes/admin/class-alg-wc-atcbl-screens.php:555
-#: includes/admin/class-alg-wc-atcbl-screens.php:564
-#: includes/admin/class-alg-wc-atcbl-screens.php:567
-#: includes/admin/class-alg-wc-atcbl-screens.php:839
-#: includes/admin/class-alg-wc-atcbl-screens.php:960
+#: includes/admin/class-alg-wc-atcbl-screens.php:370
+#: includes/admin/class-alg-wc-atcbl-screens.php:557
+#: includes/admin/class-alg-wc-atcbl-screens.php:566
+#: includes/admin/class-alg-wc-atcbl-screens.php:569
+#: includes/admin/class-alg-wc-atcbl-screens.php:841
+#: includes/admin/class-alg-wc-atcbl-screens.php:962
 msgid "Shop and category pages"
 msgstr ""
 
@@ -156,67 +160,67 @@ msgid "Labels"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:72
-#: includes/admin/class-alg-wc-atcbl-screens.php:542
+#: includes/admin/class-alg-wc-atcbl-screens.php:544
 #: includes/sections/class-alg-wc-atcbl-per-product-type.php:47
 msgid "Product types"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:73
-#: includes/admin/class-alg-wc-atcbl-screens.php:661
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:158
+#: includes/admin/class-alg-wc-atcbl-screens.php:663
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:159
 #: includes/sections/class-alg-wc-atcbl-per-category.php:33
 msgid "Categories"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:74
-#: includes/admin/class-alg-wc-atcbl-screens.php:662
+#: includes/admin/class-alg-wc-atcbl-screens.php:664
 #: includes/sections/class-alg-wc-atcbl-per-tag.php:33
 msgid "Tags"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:75
-#: includes/admin/class-alg-wc-atcbl-screens.php:798
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:150
+#: includes/admin/class-alg-wc-atcbl-screens.php:800
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:151
 #: includes/sections/class-alg-wc-atcbl-per-product.php:33
 msgid "Products"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:76
-#: includes/admin/class-alg-wc-atcbl-screens.php:663
+#: includes/admin/class-alg-wc-atcbl-screens.php:665
 #: includes/sections/class-alg-wc-atcbl-per-user-role.php:33
 msgid "Roles"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:77
-#: includes/admin/class-alg-wc-atcbl-screens.php:664
+#: includes/admin/class-alg-wc-atcbl-screens.php:666
 #: includes/sections/class-alg-wc-atcbl-per-user.php:33
 msgid "Customers"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:78
 #: includes/admin/class-alg-wc-atcbl-screens.php:152
-#: includes/admin/class-alg-wc-atcbl-screens.php:466
-#: includes/admin/class-alg-wc-atcbl-screens.php:869
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:98
+#: includes/admin/class-alg-wc-atcbl-screens.php:468
+#: includes/admin/class-alg-wc-atcbl-screens.php:871
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:99
 #: includes/pro/class-alg-wc-atcbl-pro-rules.php:73
 msgid "Rules"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:79
 #: includes/admin/class-alg-wc-atcbl-screens.php:153
-#: includes/admin/class-alg-wc-atcbl-screens.php:920
+#: includes/admin/class-alg-wc-atcbl-screens.php:922
 msgid "Preview"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:80
 #: includes/admin/class-alg-wc-atcbl-screens.php:154
-#: includes/admin/class-alg-wc-atcbl-screens.php:996
+#: includes/admin/class-alg-wc-atcbl-screens.php:998
 msgid "Languages"
 msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:81
 #: includes/admin/class-alg-wc-atcbl-screens.php:155
-#: includes/admin/class-alg-wc-atcbl-screens.php:1073
+#: includes/admin/class-alg-wc-atcbl-screens.php:1075
 msgid "Tools"
 msgstr ""
 
@@ -230,7 +234,7 @@ msgstr ""
 
 #: includes/admin/class-alg-wc-atcbl-screens.php:189
 #: includes/admin/class-alg-wc-atcbl-screens.php:258
-#: includes/admin/class-alg-wc-atcbl-screens.php:473
+#: includes/admin/class-alg-wc-atcbl-screens.php:475
 msgid "Pro"
 msgstr ""
 
@@ -293,506 +297,507 @@ msgstr ""
 msgid "Unlock with Pro"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:324
-#: includes/admin/class-alg-wc-atcbl-screens.php:325
-#: includes/admin/class-alg-wc-atcbl-screens.php:464
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:130
+#: includes/admin/class-alg-wc-atcbl-screens.php:305
+#: includes/admin/class-alg-wc-atcbl-screens.php:406
+msgid "Save labels"
+msgstr ""
+
+#: includes/admin/class-alg-wc-atcbl-screens.php:326
+#: includes/admin/class-alg-wc-atcbl-screens.php:327
+#: includes/admin/class-alg-wc-atcbl-screens.php:466
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:131
 msgid "On"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:324
-#: includes/admin/class-alg-wc-atcbl-screens.php:325
-#: includes/admin/class-alg-wc-atcbl-screens.php:464
-#: includes/admin/class-alg-wc-atcbl-screens.php:679
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:130
+#: includes/admin/class-alg-wc-atcbl-screens.php:326
+#: includes/admin/class-alg-wc-atcbl-screens.php:327
+#: includes/admin/class-alg-wc-atcbl-screens.php:466
+#: includes/admin/class-alg-wc-atcbl-screens.php:681
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:131
 msgid "Off"
 msgstr ""
 
 #. translators: %s: label type, e.g. "Categories".
-#: includes/admin/class-alg-wc-atcbl-screens.php:342
+#: includes/admin/class-alg-wc-atcbl-screens.php:344
 #, php-format
 msgid "Use %s labels"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:362
-#: includes/admin/class-alg-wc-atcbl-screens.php:363
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:287
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:289
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:291
+#: includes/admin/class-alg-wc-atcbl-screens.php:364
+#: includes/admin/class-alg-wc-atcbl-screens.php:365
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:288
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:290
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:292
 msgid "Add to cart"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:381
+#: includes/admin/class-alg-wc-atcbl-screens.php:383
 msgid "Price"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:382
+#: includes/admin/class-alg-wc-atcbl-screens.php:384
 msgid "Regular price"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:383
+#: includes/admin/class-alg-wc-atcbl-screens.php:385
 msgid "Saving %"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:384
+#: includes/admin/class-alg-wc-atcbl-screens.php:386
 msgid "Product name"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:385
+#: includes/admin/class-alg-wc-atcbl-screens.php:387
 msgid "Stock left"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:386
+#: includes/admin/class-alg-wc-atcbl-screens.php:388
 msgid "Customer first name"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:388
+#: includes/admin/class-alg-wc-atcbl-screens.php:390
 msgid "Insert into the label"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:388
+#: includes/admin/class-alg-wc-atcbl-screens.php:390
 msgid "Insert:"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:404
-msgid "Save labels"
-msgstr ""
-
-#: includes/admin/class-alg-wc-atcbl-screens.php:420
+#: includes/admin/class-alg-wc-atcbl-screens.php:422
 msgid "Your labels were switched off before this update (the old \"Enable plugin\" setting was off), so they stay off. WooCommerce's own button words show in your shop."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:424
+#: includes/admin/class-alg-wc-atcbl-screens.php:426
 msgid "Turn my labels back on"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:425
+#: includes/admin/class-alg-wc-atcbl-screens.php:427
 msgid "Keep them off"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:429
+#: includes/admin/class-alg-wc-atcbl-screens.php:431
 msgid "Button labels"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:430
+#: includes/admin/class-alg-wc-atcbl-screens.php:432
 msgid "Change the words on the \"Add to cart\" button. Start with one label for every product, then add labels for some products or some customers."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:435
-#: includes/admin/class-alg-wc-atcbl-screens.php:436
+#: includes/admin/class-alg-wc-atcbl-screens.php:437
+#: includes/admin/class-alg-wc-atcbl-screens.php:438
 #: includes/class-alg-wc-atcbl-ai.php:259
 #: includes/sections/class-alg-wc-atcbl-all-products.php:33
 msgid "All products"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:435
+#: includes/admin/class-alg-wc-atcbl-screens.php:437
 msgid "One label for every product in the shop. Leave a field empty to keep WooCommerce's own words."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:446
+#: includes/admin/class-alg-wc-atcbl-screens.php:448
 msgid "Which label wins"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:446
+#: includes/admin/class-alg-wc-atcbl-screens.php:448
 msgid "When a product matches more than one label, the one lower in this list is shown. Use Preview to see the label any product gets."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:447
+#: includes/admin/class-alg-wc-atcbl-screens.php:449
 msgid "Open Preview"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:466
+#: includes/admin/class-alg-wc-atcbl-screens.php:468
 msgid "Labels by date and time, country, cart total, with a link, colour or A/B test. Rules win over everything above."
 msgstr ""
 
 #. translators: %d: number of rules.
-#: includes/admin/class-alg-wc-atcbl-screens.php:471
+#: includes/admin/class-alg-wc-atcbl-screens.php:473
 #, php-format
 msgid "%d rule"
 msgid_plural "%d rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:489
+#: includes/admin/class-alg-wc-atcbl-screens.php:491
 msgid "Suggest labels with AI"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:489
+#: includes/admin/class-alg-wc-atcbl-screens.php:491
 msgid "Get five short labels written from your product names, prices and stock. Nothing changes until you click Use. No customer data is sent."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:493
+#: includes/admin/class-alg-wc-atcbl-screens.php:495
 msgid "Labels for"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:498
+#: includes/admin/class-alg-wc-atcbl-screens.php:500
 msgid "Tone (optional)"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:498
+#: includes/admin/class-alg-wc-atcbl-screens.php:500
 msgid "Friendly, short, luxury..."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:499
+#: includes/admin/class-alg-wc-atcbl-screens.php:501
 msgid "Suggest labels"
 msgstr ""
 
 #. translators: %s: where the labels go, e.g. "All products".
-#: includes/admin/class-alg-wc-atcbl-screens.php:506
+#: includes/admin/class-alg-wc-atcbl-screens.php:508
 #, php-format
 msgid "Suggestions for: %s"
 msgstr ""
 
 #. translators: %s: label on shop pages.
-#: includes/admin/class-alg-wc-atcbl-screens.php:514
+#: includes/admin/class-alg-wc-atcbl-screens.php:516
 #, php-format
 msgid "Shop pages: %s"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:522
+#: includes/admin/class-alg-wc-atcbl-screens.php:524
 msgid "Use"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:543
+#: includes/admin/class-alg-wc-atcbl-screens.php:545
 msgid "Labels for each kind of product, and for products on sale, free, without a price, out of stock, on backorder or already in the cart. The more specific label wins: \"Already in the cart\" first, then out of stock, backorder, no price, free, on sale, then \"Any\"."
 msgstr ""
 
 #. translators: %d: number of labels.
-#: includes/admin/class-alg-wc-atcbl-screens.php:553
+#: includes/admin/class-alg-wc-atcbl-screens.php:555
 #, php-format
 msgid "%d label"
 msgid_plural "%d labels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:555
+#: includes/admin/class-alg-wc-atcbl-screens.php:557
 msgid "When the product is"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:567
+#: includes/admin/class-alg-wc-atcbl-screens.php:569
 msgid "Same as \"Any\""
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:569
+#: includes/admin/class-alg-wc-atcbl-screens.php:571
 msgid "WooCommerce shows no button here."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:634
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:116
+#: includes/admin/class-alg-wc-atcbl-screens.php:636
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:117
 msgid "Not logged in (guests)"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:655
+#: includes/admin/class-alg-wc-atcbl-screens.php:657
 msgid "A label for every product in the chosen categories. A product in two categories gets the label of the first group that matches."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:656
+#: includes/admin/class-alg-wc-atcbl-screens.php:658
 msgid "A label for every product with the chosen tags. A product with two tags gets the label of the first group that matches."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:657
+#: includes/admin/class-alg-wc-atcbl-screens.php:659
 msgid "A label for visitors with the chosen roles, for example wholesale customers, or for visitors who are not logged in."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:658
+#: includes/admin/class-alg-wc-atcbl-screens.php:660
 #: includes/sections/class-alg-wc-atcbl-per-user.php:34
 msgid "A label for chosen customers, or for visitors who are not logged in."
 msgstr ""
 
 #. translators: %d: group number.
-#: includes/admin/class-alg-wc-atcbl-screens.php:676
+#: includes/admin/class-alg-wc-atcbl-screens.php:678
 #, php-format
 msgid "Group %d"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:677
+#: includes/admin/class-alg-wc-atcbl-screens.php:679
 msgid "Nothing chosen yet"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:682
+#: includes/admin/class-alg-wc-atcbl-screens.php:684
 msgid "This group is on"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:685
+#: includes/admin/class-alg-wc-atcbl-screens.php:687
 msgid "Search customers by name or email"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:693
+#: includes/admin/class-alg-wc-atcbl-screens.php:695
 msgid "Also visitors who are not logged in"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:695
+#: includes/admin/class-alg-wc-atcbl-screens.php:697
 msgid "Choose..."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:702
+#: includes/admin/class-alg-wc-atcbl-screens.php:704
 msgid "Leave a label empty to let the next group or label type decide."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:703
+#: includes/admin/class-alg-wc-atcbl-screens.php:705
 msgid "Remove this group and its labels?"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:703
+#: includes/admin/class-alg-wc-atcbl-screens.php:705
 msgid "Remove group"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:706
+#: includes/admin/class-alg-wc-atcbl-screens.php:708
 msgid "Add group"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:726
+#: includes/admin/class-alg-wc-atcbl-screens.php:728
 msgid "Guests"
 msgstr ""
 
 #. translators: %d: number of more items.
-#: includes/admin/class-alg-wc-atcbl-screens.php:741
+#: includes/admin/class-alg-wc-atcbl-screens.php:743
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:799
+#: includes/admin/class-alg-wc-atcbl-screens.php:801
 msgid "A label for one product. Set it in the \"Add to cart button\" box on the product's edit screen, in Quick Edit on the Products list, or with the CSV importer."
 msgstr ""
 
 #. translators: %d: number of products.
-#: includes/admin/class-alg-wc-atcbl-screens.php:832
+#: includes/admin/class-alg-wc-atcbl-screens.php:834
 #, php-format
 msgid "%d product has its own label"
 msgid_plural "%d products have their own label"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:835
+#: includes/admin/class-alg-wc-atcbl-screens.php:837
 msgid "Go to Products"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:837
+#: includes/admin/class-alg-wc-atcbl-screens.php:839
 msgid "No product has its own label yet. Open a product and fill in the \"Add to cart button\" box."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:839
-#: includes/admin/class-alg-wc-atcbl-screens.php:929
+#: includes/admin/class-alg-wc-atcbl-screens.php:841
+#: includes/admin/class-alg-wc-atcbl-screens.php:931
 msgid "Product"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:870
+#: includes/admin/class-alg-wc-atcbl-screens.php:872
 msgid "Rules set a label for the products and visitors you choose, and win over every other label."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:877
+#: includes/admin/class-alg-wc-atcbl-screens.php:879
 msgid "Example rule: Black Friday"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:877
+#: includes/admin/class-alg-wc-atcbl-screens.php:879
 msgid "Rules come with Pro."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:879
-#: includes/admin/class-alg-wc-atcbl-screens.php:1047
+#: includes/admin/class-alg-wc-atcbl-screens.php:881
+#: includes/admin/class-alg-wc-atcbl-screens.php:1049
 msgid "Label"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:879
+#: includes/admin/class-alg-wc-atcbl-screens.php:881
 msgid "Grab the deal: [alg_wc_atcbl_product_saving format=\"percent\"] off"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:880
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:138
+#: includes/admin/class-alg-wc-atcbl-screens.php:882
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:139
 msgid "From"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:881
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:139
+#: includes/admin/class-alg-wc-atcbl-screens.php:883
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:140
 msgid "Until"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:882
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:160
+#: includes/admin/class-alg-wc-atcbl-screens.php:884
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:161
 msgid "Countries"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:882
+#: includes/admin/class-alg-wc-atcbl-screens.php:884
 msgid "United States, Canada"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:883
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:162
+#: includes/admin/class-alg-wc-atcbl-screens.php:885
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:163
 msgid "Cart total at least"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:884
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:167
+#: includes/admin/class-alg-wc-atcbl-screens.php:886
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:168
 msgid "Button goes to"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:884
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:170
+#: includes/admin/class-alg-wc-atcbl-screens.php:886
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:171
 msgid "Add to cart (WooCommerce default)"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:885
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:179
+#: includes/admin/class-alg-wc-atcbl-screens.php:887
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:180
 msgid "Button colour"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:886
+#: includes/admin/class-alg-wc-atcbl-screens.php:888
 msgid "A/B test label"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:886
+#: includes/admin/class-alg-wc-atcbl-screens.php:888
 msgid "Shop the sale"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:893
+#: includes/admin/class-alg-wc-atcbl-screens.php:895
 msgid "What rules add"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:895
+#: includes/admin/class-alg-wc-atcbl-screens.php:897
 msgid "Labels that start and end on a date and time, or show on chosen days and hours."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:896
+#: includes/admin/class-alg-wc-atcbl-screens.php:898
 msgid "Labels by the visitor's country."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:897
+#: includes/admin/class-alg-wc-atcbl-screens.php:899
 msgid "Labels by cart total or number of items in the cart."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:898
+#: includes/admin/class-alg-wc-atcbl-screens.php:900
 msgid "A button that opens a link, in the same or a new tab, or asks for a quote by email."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:899
+#: includes/admin/class-alg-wc-atcbl-screens.php:901
 msgid "Button colour and an icon."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:900
+#: includes/admin/class-alg-wc-atcbl-screens.php:902
 msgid "A/B test of two labels, with adds to cart counted in your store (no outside service)."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:901
+#: includes/admin/class-alg-wc-atcbl-screens.php:903
 msgid "Export and import all labels and rules as a file, to copy them to another store."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:921
+#: includes/admin/class-alg-wc-atcbl-screens.php:923
 msgid "Pick a product and a visitor to see the button label they get, and which setting decided it."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:929
+#: includes/admin/class-alg-wc-atcbl-screens.php:931
 msgid "Search for a product"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:934
+#: includes/admin/class-alg-wc-atcbl-screens.php:936
 msgid "Visitor"
 msgstr ""
 
 #. translators: %s: role name.
-#: includes/admin/class-alg-wc-atcbl-screens.php:937
+#: includes/admin/class-alg-wc-atcbl-screens.php:939
 #, php-format
 msgid "Logged in as %s"
 msgstr ""
 
 #. translators: %s: customer name.
-#: includes/admin/class-alg-wc-atcbl-screens.php:945
+#: includes/admin/class-alg-wc-atcbl-screens.php:947
 #, php-format
 msgid "Customer: %s"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:950
+#: includes/admin/class-alg-wc-atcbl-screens.php:952
 msgid "The product is already in the cart"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:951
+#: includes/admin/class-alg-wc-atcbl-screens.php:953
 msgid "Show label"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:965
+#: includes/admin/class-alg-wc-atcbl-screens.php:967
 msgid "WooCommerce's own words: no label matched."
 msgstr ""
 
 #. translators: %s: label type, e.g. "Categories".
-#: includes/admin/class-alg-wc-atcbl-screens.php:969
+#: includes/admin/class-alg-wc-atcbl-screens.php:971
 #, php-format
 msgid "Set by: %s"
 msgstr ""
 
 #. translators: %s: list of label types and labels.
-#: includes/admin/class-alg-wc-atcbl-screens.php:976
+#: includes/admin/class-alg-wc-atcbl-screens.php:978
 #, php-format
 msgid "Also matched, but lower in the order: %s"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:997
+#: includes/admin/class-alg-wc-atcbl-screens.php:999
 msgid "Show your labels in each visitor's language. Works with WPML and Polylang."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1001
+#: includes/admin/class-alg-wc-atcbl-screens.php:1003
 msgid "No language plugin found"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1001
+#: includes/admin/class-alg-wc-atcbl-screens.php:1003
 msgid "Install WPML or Polylang to translate labels here. Without one, you can still write a label in two languages with the language shortcode:"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1012
+#: includes/admin/class-alg-wc-atcbl-screens.php:1014
 msgid "Language"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1024
+#: includes/admin/class-alg-wc-atcbl-screens.php:1026
 msgid "No labels to translate yet. Add labels first."
 msgstr ""
 
 #. translators: %s: language name.
-#: includes/admin/class-alg-wc-atcbl-screens.php:1032
+#: includes/admin/class-alg-wc-atcbl-screens.php:1034
 #, php-format
 msgid "Translate into %s"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1035
+#: includes/admin/class-alg-wc-atcbl-screens.php:1037
 msgid "Empty fields show the label as written. Product labels are translated with each product in your language plugin."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1042
+#: includes/admin/class-alg-wc-atcbl-screens.php:1044
 msgid "Fill empty fields with AI"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1054
+#: includes/admin/class-alg-wc-atcbl-screens.php:1056
 msgid "Written by AI, not saved yet"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1059
+#: includes/admin/class-alg-wc-atcbl-screens.php:1061
 msgid "Save translations"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1082
+#: includes/admin/class-alg-wc-atcbl-screens.php:1084
 msgid "Export and import labels"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1082
+#: includes/admin/class-alg-wc-atcbl-screens.php:1084
 msgid "Save all labels and rules to a file, and load them in another store."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1084
+#: includes/admin/class-alg-wc-atcbl-screens.php:1086
 msgid "Reset labels"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1084
+#: includes/admin/class-alg-wc-atcbl-screens.php:1086
 msgid "Delete every label of one type. WooCommerce's own words show again. Product labels are kept."
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1087
+#: includes/admin/class-alg-wc-atcbl-screens.php:1089
 msgid "Labels to delete"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1093
+#: includes/admin/class-alg-wc-atcbl-screens.php:1095
 msgid "Yes, delete these labels"
 msgstr ""
 
-#: includes/admin/class-alg-wc-atcbl-screens.php:1094
+#: includes/admin/class-alg-wc-atcbl-screens.php:1096
 msgid "Delete labels"
 msgstr ""
 
@@ -862,214 +867,214 @@ msgid_plural "AI filled %d translations. Check them and click Save translations.
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-alg-wc-atcbl-shortcodes.php:313
+#: includes/class-alg-wc-atcbl-shortcodes.php:316
 msgid "Guest"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:99
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:100
 msgid "Rules win over every other label. They are checked from the top, and the first rule that matches the product and the visitor is used. Leave a condition empty to match everyone."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:107
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:108
 msgid "No rules yet. Add one for a sale weekend, a country, or a button that opens a link."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:121
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:122
 msgid "Sun"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:121
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:122
 msgid "Mon"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:121
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:122
 msgid "Tue"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:121
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:122
 msgid "Wed"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:121
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:122
 msgid "Thu"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:121
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:122
 msgid "Fri"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:121
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:122
 msgid "Sat"
 msgstr ""
 
 #. translators: %d: rule number.
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:128
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:129
 #, php-format
 msgid "Rule %d"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:133
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:134
 msgid "This rule is on"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:134
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:135
 msgid "Name (only you see it)"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:137
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:138
 msgid "When"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:140
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:141
 msgid "From hour"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:141
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:142
 msgid "Until hour"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:142
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:143
 msgid "Days (none ticked = every day)"
 msgstr ""
 
 #. translators: %s: time zone name.
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:147
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:148
 #, php-format
 msgid "Times use the store's time zone (%s)."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:149
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:150
 msgid "Where and who"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:150
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:151
 msgid "Any product"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:158
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:159
 msgid "Any category"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:159
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:160
 msgid "Visitors"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:159
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:160
 msgid "Every visitor"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:160
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:161
 msgid "Any country"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:163
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:164
 msgid "Items in the cart at least"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:166
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:167
 msgid "Button"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:171
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:172
 msgid "A link"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:172
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:173
 msgid "A link, in a new tab"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:173
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:174
 msgid "An email asking for a quote"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:177
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:178
 msgid "Link"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:178
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:179
 msgid "Quote email goes to"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:180
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:181
 msgid "Text colour"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:181
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:182
 msgid "Icon"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:184
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:185
 msgid "A/B test"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:185
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:186
 msgid "Second label to test (half of visitors see it)"
 msgstr ""
 
 #. translators: 1: adds to cart with the first label, 2: adds to cart with the second label.
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:192
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:193
 #, php-format
 msgid "Added to cart: %1$s with the first label, %2$s with the second label. Counted in your store only."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:200
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:201
 msgid "Move up"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:202
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:203
 msgid "Remove this rule?"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:202
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:203
 msgid "Remove rule"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:205
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:206
 msgid "Add rule"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:263
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:264
 msgid "Rule added. Fill in its label and conditions."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:263
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:264
 msgid "Rules saved."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:323
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:339
 msgid "Export labels"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:323
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:339
 msgid "Save all labels, rules and translations to a file. Product labels travel with the WooCommerce product CSV export."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:326
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:342
 msgid "Export"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:327
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:343
 msgid "Import labels"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:327
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:343
 msgid "Load a file exported from this plugin. Labels in the file replace the same labels here; others stay."
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:330
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:346
 msgid "File"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:331
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:347
 msgid "Import"
 msgstr ""
 
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:407
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:423
 msgid "This file is not a labels export from this plugin. Nothing was changed."
 msgstr ""
 
 #. translators: %d: number of settings.
-#: includes/pro/class-alg-wc-atcbl-pro-admin.php:429
+#: includes/pro/class-alg-wc-atcbl-pro-admin.php:445
 #, php-format
 msgid "%d setting imported."
 msgid_plural "%d settings imported."
@@ -1122,83 +1127,83 @@ msgstr ""
 msgid "Labels by product type, and for products on sale, free, without a price, out of stock or already in the cart."
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:204
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:205
 msgid "Simple products"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:205
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:206
 msgid "Variable products"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:206
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:207
 msgid "External and affiliate products"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:207
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:208
 msgid "Grouped products"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:210
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:211
 msgid "Bookable products"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:211
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:212
 msgid "Subscriptions"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:212
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:213
 msgid "Variable subscriptions"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:213
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:214
 msgid "Product bundles"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:214
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:215
 msgid "Composite products"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:222
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:223
 msgid "Other products"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:236
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:237
 msgid "Any"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:237
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:238
 msgid "On sale"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:238
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:239
 msgid "Free (price 0)"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:239
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:240
 msgid "No price"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:240
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:241
 msgid "Out of stock"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:241
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:242
 msgid "On backorder"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:242
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:243
 msgid "Already in the cart"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:287
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:288
 msgid "Select options"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:288
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:289
 msgid "Buy product"
 msgstr ""
 
-#: includes/sections/class-alg-wc-atcbl-per-product-type.php:289
+#: includes/sections/class-alg-wc-atcbl-per-product-type.php:290
 msgid "View products"
 msgstr ""
 

@@ -205,3 +205,6 @@ body.rtl .wpf-atc-header { margin: 0 -20px 0 0; }
 /* Product edit box and Quick Edit (outside the page wrapper) */
 #alg-wc-custom-add-to-cart .wpf-atc-box-note { border-left: 4px solid #dba617; background: #fcf9e8; padding: 6px 10px; margin: 6px 0 10px; }
 .inline-edit-row .wpf-atc-quick { margin-top: 6px; }
+
+/* Hidden default Save button: Enter in a field saves instead of pressing "Remove group". */
+.wpf-atc .wpf-atc-enter { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

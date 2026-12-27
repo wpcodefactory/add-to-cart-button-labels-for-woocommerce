@@ -609,8 +609,9 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Admin' ) ) :
 				'per_user_role'    => array( 'alg_wc_atcbl_per_user_role_%', 'alg_wc_add_to_cart_button_labels_per_user_role_enabled' ),
 				'per_user'         => array( 'alg_wc_atcbl_per_user\\_%', 'alg_wc_add_to_cart_button_labels_per_user_enabled' ),
 			);
+			$like = (array) apply_filters( 'alg_wc_atcbl_reset_patterns', $like );
 			if ( ! isset( $like[ $what ] ) ) {
-				$this->back( 'tools' );
+				$this->back( 'tools', 'warn', __( 'Choose the labels to delete.', 'add-to-cart-button-labels-for-woocommerce' ) );
 			}
 			foreach ( $like[ $what ] as $pattern ) {
 				$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $pattern ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own options.
@@ -637,10 +638,16 @@ if ( ! class_exists( 'Alg_WC_ATCBL_Admin' ) ) :
 			$pairs = array();
 			$orig  = isset( $_POST['o'] ) ? (array) wp_unslash( $_POST['o'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Labels are compared with saved labels, then sanitized on save.
 			$tr    = isset( $_POST['t'] ) ? (array) wp_unslash( $_POST['t'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in save_language().
-			$known = Alg_WC_ATCBL_I18n::all_labels();
+			// Saved labels can hold "&amp;", while the browser sends "&": match both, keep the saved spelling.
+			$known = array();
+			foreach ( Alg_WC_ATCBL_I18n::all_labels() as $label ) {
+				$known[ html_entity_decode( $label, ENT_QUOTES, 'UTF-8' ) ] = $label;
+				$known[ $label ]                                           = $label;
+			}
 			foreach ( $orig as $i => $o ) {
-				if ( in_array( $o, $known, true ) ) {
-					$pairs[ $o ] = (string) ( $tr[ $i ] ?? '' );
+				$o = (string) $o;
+				if ( isset( $known[ $o ] ) ) {
+					$pairs[ $known[ $o ] ] = (string) ( $tr[ $i ] ?? '' );
 				}
 			}
 			if ( isset( Alg_WC_ATCBL_I18n::languages()[ $lang ] ) ) {
