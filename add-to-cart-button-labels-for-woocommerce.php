@@ -3,7 +3,7 @@
  * Plugin Name: Add to Cart Button Text for WooCommerce: Labels by Role, Language & Product
  * Plugin URI: https://wpfactory.com/item/add-to-cart-button-labels-woocommerce/
  * Description: Customize "Add to cart" button labels in WooCommerce. Beautifully.
- * Version: 3.1.0
+ * Version: 3.1.1
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires PHP: 7.4
@@ -48,7 +48,7 @@ if ( 'add-to-cart-button-labels-for-woocommerce.php' === basename( __FILE__ ) ) 
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_ADD_TO_CART_BUTTON_LABELS_VERSION' ) || define( 'ALG_WC_ADD_TO_CART_BUTTON_LABELS_VERSION', '3.1.0' );
+defined( 'ALG_WC_ADD_TO_CART_BUTTON_LABELS_VERSION' ) || define( 'ALG_WC_ADD_TO_CART_BUTTON_LABELS_VERSION', '3.1.1' );
 
 /**
  * Plugin file.

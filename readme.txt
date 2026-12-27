@@ -4,7 +4,7 @@ Tags: add to cart, button text, button label, woocommerce, wholesale
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -92,9 +92,17 @@ No. Every feature works without AI. AI buttons are only shown as "Turn on AI" un
 
 == Changelog ==
 
+= 3.1.1 - 27/12/2026 =
+* Fix - "Product name" and "Stock left" insert buttons now show the name and the stock.
+* Fix - Enter in a group or rule field saves, instead of asking to remove the group or rule.
+* Fix - Translations of labels with "&" are saved.
+* Fix - The "Free (price 0)" label also shows for prices entered as 0.00.
+* Fix - The Price insert is empty on products with no price, instead of 0.00.
+
 = 3.1.0 - 26/12/2026 =
 * Dev - Admin screens in the WordPress look: white header bar, tabs grouped in two rows, cards, switches and a Save bar that stays in view.
 * Dev - Documentation and Support links in the header.
+* Dev - WPFactory Key Manager - Library updated (to v1.1.2).
 
 = 3.0.0 - 22/12/2026 =
 * New - One screen at WPFactory > Add to Cart Labels with a tab per label type. The old WooCommerce settings tab opens it.
@@ -136,6 +144,7 @@ No. Every feature works without AI. AI buttons are only shown as "Turn on AI" un
 * Dev - Coding standards improved.
 * Dev - WPFactory Admin Menu - Library updated (to v1.1.3).
 * Dev - WPFactory Cross-Selling - Library updated (to v1.1.7).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.1).
 * WC tested up to: 11.1.
 * Tested up to: 7.1.
 * Requires PHP: 7.4.
